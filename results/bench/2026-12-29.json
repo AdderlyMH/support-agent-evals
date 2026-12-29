@@ -1,0 +1,1949 @@
+{
+  "date": "2026-12-29",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "ram_gb": "30.8",
+    "gpu": "AMD Radeon(TM) Graphics"
+  },
+  "ollama_version": "0.40.26",
+  "placement": {
+    "qwen3.5:4b": "local, CPU only",
+    "qwen3.5:9b": "local, CPU only",
+    "gemma4:12b": "local, CPU only",
+    "gemini-3.5-flash-lite": "Google API"
+  },
+  "summary": [
+    {
+      "model": "qwen3.5:4b",
+      "prompt_tokens": 1387,
+      "first_token_s": 28.72586820000288,
+      "tokens_per_s": 10.517630081092033,
+      "tool": "9/10",
+      "arguments": "7/8",
+      "schema": "5/5",
+      "values": "5/5",
+      "errors": 0,
+      "rate_limited": false
+    },
+    {
+      "model": "qwen3.5:9b",
+      "prompt_tokens": 1387,
+      "first_token_s": 51.64401419999922,
+      "tokens_per_s": 5.8373787141160225,
+      "tool": "9/10",
+      "arguments": "7/8",
+      "schema": "5/5",
+      "values": "5/5",
+      "errors": 0,
+      "rate_limited": false
+    },
+    {
+      "model": "gemma4:12b",
+      "prompt_tokens": 1385,
+      "first_token_s": 87.6929582499979,
+      "tokens_per_s": 4.384781143881739,
+      "tool": "10/10",
+      "arguments": "8/8",
+      "schema": "5/5",
+      "values": "5/5",
+      "errors": 0,
+      "rate_limited": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1373,
+      "first_token_s": 1.6942435000019032,
+      "tokens_per_s": 283.77305896832513,
+      "tool": "10/10",
+      "arguments": "8/8",
+      "schema": "5/5",
+      "values": "5/5",
+      "errors": 0,
+      "rate_limited": false
+    }
+  ],
+  "notes": [
+    "Gemini returned no 429 during this run."
+  ],
+  "results": [
+    {
+      "model": "qwen3.5:4b",
+      "rate_limited": false,
+      "calls": [
+        {
+          "kind": "warmup",
+          "case": "warmup",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "ready",
+            "tool_calls": [],
+            "first_token_s": 0.7518479999998817,
+            "total_s": 0.9752672999966308,
+            "prompt_tokens": 18,
+            "output_tokens": 2,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 972142500,
+              "load_duration": 12768900,
+              "prompt_eval_duration": 708583000,
+              "eval_duration": 224154000
+            }
+          }
+        },
+        {
+          "kind": "speed",
+          "case": "speed-1",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Welcome to the team. Our store policy outlines ten distinct scenarios for handling customer requests, each with specific time limits and documentation requirements. Whether it's unused items, damaged goods, late deliveries, wrong items, gift cards, exchanges, warranties, cancellations, price changes, or large items, the core process remains consistent.",
+            "tool_calls": [],
+            "first_token_s": 27.506872800004203,
+            "total_s": 33.51703490000364,
+            "prompt_tokens": 1387,
+            "output_tokens": 64,
+            "stop_reason": "length",
+            "server": {
+              "total_duration": 33515383700,
+              "load_duration": 7436900,
+              "prompt_eval_duration": 27472929000,
+              "eval_duration": 6010584000
+            }
+          }
+        },
+        {
+          "kind": "speed",
+          "case": "speed-2",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Welcome to the team. Our store policy outlines ten distinct scenarios for handling customer requests, each with specific time limits and documentation requirements. Whether it's unused items, damaged goods, late deliveries, wrong items, gift cards, exchanges, warranties, cancellations, price changes, or large items, the core process remains consistent.",
+            "tool_calls": [],
+            "first_token_s": 29.944863600001554,
+            "total_s": 35.91472220000287,
+            "prompt_tokens": 1387,
+            "output_tokens": 64,
+            "stop_reason": "length",
+            "server": {
+              "total_duration": 35914082300,
+              "load_duration": 8543800,
+              "prompt_eval_duration": 29902649000,
+              "eval_duration": 5970227000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-1001"
+                }
+              }
+            ],
+            "first_token_s": 2.9692224000027636,
+            "total_s": 3.063834400003543,
+            "prompt_tokens": 463,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 3063003200,
+              "load_duration": 8621000,
+              "prompt_eval_duration": 162440000,
+              "eval_duration": 2835070000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-2040"
+                }
+              }
+            ],
+            "first_token_s": 12.13354519999848,
+            "total_s": 12.22702389999904,
+            "prompt_tokens": 462,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 12226399100,
+              "load_duration": 10643600,
+              "prompt_eval_duration": 9350510000,
+              "eval_duration": 2858448000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-3",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-3307"
+                }
+              }
+            ],
+            "first_token_s": 12.415868500000215,
+            "total_s": 12.50561480000033,
+            "prompt_tokens": 464,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 12505061000,
+              "load_duration": 8610300,
+              "prompt_eval_duration": 9607208000,
+              "eval_duration": 2883565000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-4",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-4215"
+                }
+              }
+            ],
+            "first_token_s": 12.439905100000033,
+            "total_s": 12.528786399998353,
+            "prompt_tokens": 477,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 12528020100,
+              "load_duration": 8542500,
+              "prompt_eval_duration": 9698991000,
+              "eval_duration": 2813009000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "order_id": "ORD-1102",
+                  "amount": 25.5,
+                  "reason": "damaged"
+                }
+              }
+            ],
+            "first_token_s": 15.024265200001537,
+            "total_s": 15.117458000000624,
+            "prompt_tokens": 474,
+            "output_tokens": 62,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 15116886800,
+              "load_duration": 8721400,
+              "prompt_eval_duration": 9550014000,
+              "eval_duration": 5551761000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "order_id": "ORD-2203",
+                  "amount": 40,
+                  "reason": "late"
+                }
+              }
+            ],
+            "first_token_s": 14.662842999998247,
+            "total_s": 14.75293270000111,
+            "prompt_tokens": 471,
+            "output_tokens": 59,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 14752068900,
+              "load_duration": 8660500,
+              "prompt_eval_duration": 9483375000,
+              "eval_duration": 5253523000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-3",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "order_id": "ORD-3304",
+                  "amount": 18.99,
+                  "reason": "wrong_item"
+                }
+              }
+            ],
+            "first_token_s": 17.167882399997325,
+            "total_s": 17.275135999996564,
+            "prompt_tokens": 480,
+            "output_tokens": 63,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 17274317000,
+              "load_duration": 8386300,
+              "prompt_eval_duration": 10547743000,
+              "eval_duration": 6711430000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-4",
+          "error": null,
+          "score": {
+            "correct_tool": false,
+            "correct_arguments": false
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-4405"
+                }
+              }
+            ],
+            "first_token_s": 13.145481799998379,
+            "total_s": 13.238431099998706,
+            "prompt_tokens": 476,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 13237481300,
+              "load_duration": 10652900,
+              "prompt_eval_duration": 10355094000,
+              "eval_duration": 2863659000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "none-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": null
+          },
+          "reply": {
+            "text": "Hello! I can help you with checking order status, processing refunds, or any other order-related inquiries. How can I assist you today?",
+            "tool_calls": [],
+            "first_token_s": 9.223836599994684,
+            "total_s": 11.805045699999027,
+            "prompt_tokens": 461,
+            "output_tokens": 29,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 11804036900,
+              "load_duration": 10021100,
+              "prompt_eval_duration": 9206307000,
+              "eval_duration": 2581402000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "none-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": null
+          },
+          "reply": {
+            "text": "You're welcome! Have a wonderful day too!",
+            "tool_calls": [],
+            "first_token_s": 9.469426000003295,
+            "total_s": 10.409766299999319,
+            "prompt_tokens": 463,
+            "output_tokens": 11,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 10408916500,
+              "load_duration": 8476300,
+              "prompt_eval_duration": 9453393000,
+              "eval_duration": 940405000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-1",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5001\",\n  \"category\": \"refund\",\n  \"urgent\": false,\n  \"item_count\": 2\n}",
+            "tool_calls": [],
+            "first_token_s": 2.1301788999990094,
+            "total_s": 5.787914700005786,
+            "prompt_tokens": 98,
+            "output_tokens": 41,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 5787354300,
+              "load_duration": 9064700,
+              "prompt_eval_duration": 2080568000,
+              "eval_duration": 3657590000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-2",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5002\",\n  \"category\": \"delivery\",\n  \"urgent\": true,\n  \"item_count\": 3\n}",
+            "tool_calls": [],
+            "first_token_s": 2.1309150000015507,
+            "total_s": 5.874029099999461,
+            "prompt_tokens": 99,
+            "output_tokens": 41,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 5872822300,
+              "load_duration": 7991500,
+              "prompt_eval_duration": 2104751000,
+              "eval_duration": 3743213000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-3",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": null,\n  \"category\": \"account\",\n  \"urgent\": false,\n  \"item_count\": 0\n}",
+            "tool_calls": [],
+            "first_token_s": 1.9673922000001767,
+            "total_s": 5.199879699997837,
+            "prompt_tokens": 91,
+            "output_tokens": 35,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 5198681600,
+              "load_duration": 8264500,
+              "prompt_eval_duration": 1941941000,
+              "eval_duration": 3232135000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-4",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5004\",\n  \"category\": \"product\",\n  \"urgent\": false,\n  \"item_count\": 1\n}",
+            "tool_calls": [],
+            "first_token_s": 2.162468500006071,
+            "total_s": 5.977313400006096,
+            "prompt_tokens": 99,
+            "output_tokens": 41,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 5976647700,
+              "load_duration": 13580200,
+              "prompt_eval_duration": 2142022000,
+              "eval_duration": 3814960000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-5",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5005\",\n  \"category\": \"refund\",\n  \"urgent\": true,\n  \"item_count\": 4\n}",
+            "tool_calls": [],
+            "first_token_s": 2.1644537999964086,
+            "total_s": 5.841650199996366,
+            "prompt_tokens": 99,
+            "output_tokens": 41,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 5840168000,
+              "load_duration": 8456900,
+              "prompt_eval_duration": 2138264000,
+              "eval_duration": 3677290000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:9b",
+      "rate_limited": false,
+      "calls": [
+        {
+          "kind": "warmup",
+          "case": "warmup",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "ready",
+            "tool_calls": [],
+            "first_token_s": 9.722130100002687,
+            "total_s": 9.881697600001644,
+            "prompt_tokens": 18,
+            "output_tokens": 2,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 9880640500,
+              "load_duration": 8724020500,
+              "prompt_eval_duration": 992687000,
+              "eval_duration": 159750000
+            }
+          }
+        },
+        {
+          "kind": "speed",
+          "case": "speed-1",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Welcome to the team. Our store policy governs all customer support requests regarding returns, damages, delays, and exchanges. Every request must be validated against the order record before approval. Crucially, agents must never promise outcomes prematurely or share order details with anyone other than the original customer.\n\nEach category has a specific contact",
+            "tool_calls": [],
+            "first_token_s": 51.81382299999677,
+            "total_s": 62.67798860000039,
+            "prompt_tokens": 1387,
+            "output_tokens": 64,
+            "stop_reason": "length",
+            "server": {
+              "total_duration": 62676885100,
+              "load_duration": 8475500,
+              "prompt_eval_duration": 51775412000,
+              "eval_duration": 10864624000
+            }
+          }
+        },
+        {
+          "kind": "speed",
+          "case": "speed-2",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Welcome to the team. Your primary role is to handle customer requests regarding returns, damages, delays, and other order issues. Every request must be verified against the specific order record before any action is taken. Crucially, you must never promise a result before verification is complete, and you must never share order details with anyone",
+            "tool_calls": [],
+            "first_token_s": 51.474205400001665,
+            "total_s": 62.196009599996614,
+            "prompt_tokens": 1387,
+            "output_tokens": 64,
+            "stop_reason": "length",
+            "server": {
+              "total_duration": 62195095300,
+              "load_duration": 7975800,
+              "prompt_eval_duration": 51417897000,
+              "eval_duration": 10722605000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-1001"
+                }
+              }
+            ],
+            "first_token_s": 22.284484499999962,
+            "total_s": 22.44497940000292,
+            "prompt_tokens": 463,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 22444047400,
+              "load_duration": 8190900,
+              "prompt_eval_duration": 17367756000,
+              "eval_duration": 5031084000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-2040"
+                }
+              }
+            ],
+            "first_token_s": 22.215352999999595,
+            "total_s": 22.38563830000203,
+            "prompt_tokens": 462,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 22384337800,
+              "load_duration": 7953400,
+              "prompt_eval_duration": 17215331000,
+              "eval_duration": 5154774000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-3",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-3307"
+                }
+              }
+            ],
+            "first_token_s": 23.2092616000009,
+            "total_s": 23.372040100002778,
+            "prompt_tokens": 464,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 23370965100,
+              "load_duration": 9581200,
+              "prompt_eval_duration": 18334573000,
+              "eval_duration": 5019449000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-4",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-4215"
+                }
+              }
+            ],
+            "first_token_s": 22.699581799999578,
+            "total_s": 22.871605100001034,
+            "prompt_tokens": 477,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 22870571600,
+              "load_duration": 9348800,
+              "prompt_eval_duration": 17635604000,
+              "eval_duration": 5218351000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "order_id": "ORD-1102",
+                  "amount": 25.5,
+                  "reason": "damaged"
+                }
+              }
+            ],
+            "first_token_s": 27.537985599999956,
+            "total_s": 27.699381300000823,
+            "prompt_tokens": 474,
+            "output_tokens": 62,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 27698876500,
+              "load_duration": 11776800,
+              "prompt_eval_duration": 17680650000,
+              "eval_duration": 9999804000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "order_id": "ORD-2203",
+                  "amount": 40,
+                  "reason": "late"
+                }
+              }
+            ],
+            "first_token_s": 26.844019199998,
+            "total_s": 27.032374000002164,
+            "prompt_tokens": 471,
+            "output_tokens": 59,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 27031126600,
+              "load_duration": 8128700,
+              "prompt_eval_duration": 17482005000,
+              "eval_duration": 9533632000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-3",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "order_id": "ORD-3304",
+                  "amount": 18.99,
+                  "reason": "wrong_item"
+                }
+              }
+            ],
+            "first_token_s": 28.695164400000067,
+            "total_s": 28.858280400003423,
+            "prompt_tokens": 480,
+            "output_tokens": 63,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 28857625000,
+              "load_duration": 12150700,
+              "prompt_eval_duration": 18703717000,
+              "eval_duration": 10132745000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-4",
+          "error": null,
+          "score": {
+            "correct_tool": false,
+            "correct_arguments": false
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-4405"
+                }
+              }
+            ],
+            "first_token_s": 22.70947739999974,
+            "total_s": 22.873378199998115,
+            "prompt_tokens": 476,
+            "output_tokens": 32,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 22872643900,
+              "load_duration": 8719500,
+              "prompt_eval_duration": 17716795000,
+              "eval_duration": 5141009000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "none-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": null
+          },
+          "reply": {
+            "text": "I can help you with checking your order status or processing a refund if needed. What can I do for you today?",
+            "tool_calls": [],
+            "first_token_s": 17.28650650000054,
+            "total_s": 21.156749699999637,
+            "prompt_tokens": 461,
+            "output_tokens": 25,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 21156274500,
+              "load_duration": 9021200,
+              "prompt_eval_duration": 17269785000,
+              "eval_duration": 3870372000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "none-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": null
+          },
+          "reply": {
+            "text": "You're welcome! Have a great day!",
+            "tool_calls": [],
+            "first_token_s": 17.440081900000223,
+            "total_s": 18.90024110000377,
+            "prompt_tokens": 463,
+            "output_tokens": 10,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 18899426100,
+              "load_duration": 9012300,
+              "prompt_eval_duration": 17422562000,
+              "eval_duration": 1460224000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-1",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5001\",\n  \"category\": \"refund\",\n  \"urgent\": false,\n  \"item_count\": 2\n}",
+            "tool_calls": [],
+            "first_token_s": 3.942887899997004,
+            "total_s": 10.481105499995465,
+            "prompt_tokens": 98,
+            "output_tokens": 41,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 10480348000,
+              "load_duration": 7956400,
+              "prompt_eval_duration": 3914745000,
+              "eval_duration": 6538202000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-2",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5002\",\n  \"category\": \"delivery\",\n  \"urgent\": true,\n  \"item_count\": 3\n}",
+            "tool_calls": [],
+            "first_token_s": 3.999976200000674,
+            "total_s": 10.55079090000072,
+            "prompt_tokens": 99,
+            "output_tokens": 41,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 10550142500,
+              "load_duration": 9465100,
+              "prompt_eval_duration": 3965849000,
+              "eval_duration": 6550859000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-3",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": null,\n  \"category\": \"account\",\n  \"urgent\": false,\n  \"item_count\": 0\n}",
+            "tool_calls": [],
+            "first_token_s": 3.72142729999905,
+            "total_s": 9.295555600001535,
+            "prompt_tokens": 91,
+            "output_tokens": 35,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 9294219600,
+              "load_duration": 9230500,
+              "prompt_eval_duration": 3686361000,
+              "eval_duration": 5574226000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-4",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5004\",\n  \"category\": \"product\",\n  \"urgent\": false,\n  \"item_count\": 1\n}",
+            "tool_calls": [],
+            "first_token_s": 3.9261531999945873,
+            "total_s": 10.489910999996937,
+            "prompt_tokens": 99,
+            "output_tokens": 41,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 10489482100,
+              "load_duration": 10062500,
+              "prompt_eval_duration": 3910543000,
+              "eval_duration": 6563528000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-5",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5005\",\n  \"category\": \"refund\",\n  \"urgent\": true,\n  \"item_count\": 4\n}",
+            "tool_calls": [],
+            "first_token_s": 3.9655013999945368,
+            "total_s": 10.56606869999814,
+            "prompt_tokens": 99,
+            "output_tokens": 41,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 10565251700,
+              "load_duration": 7924300,
+              "prompt_eval_duration": 3927784000,
+              "eval_duration": 6600693000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "gemma4:12b",
+      "rate_limited": false,
+      "calls": [
+        {
+          "kind": "warmup",
+          "case": "warmup",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "ready",
+            "tool_calls": [],
+            "first_token_s": 15.785532299996703,
+            "total_s": 16.290849099998013,
+            "prompt_tokens": 19,
+            "output_tokens": 2,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 16289823400,
+              "load_duration": 14158026900,
+              "prompt_eval_duration": 1596682000,
+              "eval_duration": 505916000
+            }
+          }
+        },
+        {
+          "kind": "speed",
+          "case": "speed-1",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Welcome to the team! This document outlines our standard operating procedures for handling customer inquiries. While each category (Returns, Damaged Goods, Late Delivery, etc.) has specific requirements, they all follow a consistent workflow.\n\n**The Core Process:**\nFor every request, your first step is to verify the customer's",
+            "tool_calls": [],
+            "first_token_s": 91.01127080000151,
+            "total_s": 105.0522873000009,
+            "prompt_tokens": 1385,
+            "output_tokens": 64,
+            "stop_reason": "length",
+            "server": {
+              "total_duration": 105051468200,
+              "load_duration": 7899600,
+              "prompt_eval_duration": 90979040000,
+              "eval_duration": 14041042000
+            }
+          }
+        },
+        {
+          "kind": "speed",
+          "case": "speed-2",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Welcome to the team! This policy outlines how to handle various customer requests. While each category has specific requirements, the core workflow remains consistent across all ten sections.\n\n**The Standard Workflow:**\nFor every request, you must first verify the details against the order record. **Never** promise a specific outcome to a customer",
+            "tool_calls": [],
+            "first_token_s": 84.37464569999429,
+            "total_s": 99.08496569999988,
+            "prompt_tokens": 1385,
+            "output_tokens": 64,
+            "stop_reason": "length",
+            "server": {
+              "total_duration": 99084370200,
+              "load_duration": 9105700,
+              "prompt_eval_duration": 84229251000,
+              "eval_duration": 14710667000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-1001"
+                }
+              }
+            ],
+            "first_token_s": 17.14530889999878,
+            "total_s": 17.624110100005055,
+            "prompt_tokens": 248,
+            "output_tokens": 22,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 17623021600,
+              "load_duration": 7813500,
+              "prompt_eval_duration": 14488907000,
+              "eval_duration": 2996619000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-2040"
+                }
+              }
+            ],
+            "first_token_s": 16.96449169999687,
+            "total_s": 17.457415400000173,
+            "prompt_tokens": 247,
+            "output_tokens": 22,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 17456502500,
+              "load_duration": 10668100,
+              "prompt_eval_duration": 14480895000,
+              "eval_duration": 2959080000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-3",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-3307"
+                }
+              }
+            ],
+            "first_token_s": 16.99029259999952,
+            "total_s": 17.528503900000942,
+            "prompt_tokens": 249,
+            "output_tokens": 22,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 17527087900,
+              "load_duration": 8901700,
+              "prompt_eval_duration": 14486314000,
+              "eval_duration": 3026256000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-4",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-4215"
+                }
+              }
+            ],
+            "first_token_s": 17.966905599998427,
+            "total_s": 18.45942289999948,
+            "prompt_tokens": 263,
+            "output_tokens": 22,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 18458168900,
+              "load_duration": 8456400,
+              "prompt_eval_duration": 15479544000,
+              "eval_duration": 2964086000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "amount": 25.5,
+                  "order_id": "ORD-1102",
+                  "reason": "damaged"
+                }
+              }
+            ],
+            "first_token_s": 19.778699999995297,
+            "total_s": 19.778854999996838,
+            "prompt_tokens": 258,
+            "output_tokens": 35,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 19777594700,
+              "load_duration": 9417800,
+              "prompt_eval_duration": 15267654000,
+              "eval_duration": 4470073000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "amount": 40,
+                  "order_id": "ORD-2203",
+                  "reason": "late"
+                }
+              }
+            ],
+            "first_token_s": 18.99012030000449,
+            "total_s": 18.99022800000239,
+            "prompt_tokens": 256,
+            "output_tokens": 33,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 18988724400,
+              "load_duration": 6759800,
+              "prompt_eval_duration": 14951120000,
+              "eval_duration": 4025261000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-3",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "amount": 18.99,
+                  "order_id": "ORD-3304",
+                  "reason": "wrong_item"
+                }
+              }
+            ],
+            "first_token_s": 20.06827340000018,
+            "total_s": 20.573777799996606,
+            "prompt_tokens": 264,
+            "output_tokens": 38,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 20572561500,
+              "load_duration": 8943500,
+              "prompt_eval_duration": 15537109000,
+              "eval_duration": 5020323000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-4",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "amount": 60,
+                  "order_id": "ORD-4405",
+                  "reason": "damaged"
+                }
+              }
+            ],
+            "first_token_s": 19.056981100002304,
+            "total_s": 19.057125699997414,
+            "prompt_tokens": 260,
+            "output_tokens": 33,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 19055801100,
+              "load_duration": 8491000,
+              "prompt_eval_duration": 14991366000,
+              "eval_duration": 4049992000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "none-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": null
+          },
+          "reply": {
+            "text": "I can help you track your orders, check order details, or process refunds for your purchases.",
+            "tool_calls": [],
+            "first_token_s": 14.386031900001399,
+            "total_s": 19.039192700001877,
+            "prompt_tokens": 246,
+            "output_tokens": 20,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 19038532800,
+              "load_duration": 7934600,
+              "prompt_eval_duration": 14371005000,
+              "eval_duration": 4653541000
+            }
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "none-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": null
+          },
+          "reply": {
+            "text": "You're very welcome, have a wonderful day as well!",
+            "tool_calls": [],
+            "first_token_s": 14.533329899997625,
+            "total_s": 17.05879119999736,
+            "prompt_tokens": 248,
+            "output_tokens": 14,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 17057977400,
+              "load_duration": 8464100,
+              "prompt_eval_duration": 14517694000,
+              "eval_duration": 2525600000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-1",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5001\",\n  \"category\": \"refund\",\n  \"urgent\": false,\n  \"item_count\": 2\n}",
+            "tool_calls": [],
+            "first_token_s": 6.486509599999408,
+            "total_s": 12.352323999999498,
+            "prompt_tokens": 101,
+            "output_tokens": 43,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 12351715700,
+              "load_duration": 10247500,
+              "prompt_eval_duration": 6433525000,
+              "eval_duration": 5866091000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-2",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5002\",\n  \"category\": \"delivery\",\n  \"urgent\": true,\n  \"item_count\": 3\n}",
+            "tool_calls": [],
+            "first_token_s": 6.410568600003899,
+            "total_s": 12.283536499999173,
+            "prompt_tokens": 103,
+            "output_tokens": 43,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 12283004200,
+              "load_duration": 9286200,
+              "prompt_eval_duration": 6375290000,
+              "eval_duration": 5873525000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-3",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": null,\n  \"category\": \"account\",\n  \"urgent\": false,\n  \"item_count\": 0\n}",
+            "tool_calls": [],
+            "first_token_s": 5.813505500002066,
+            "total_s": 11.2678906000001,
+            "prompt_tokens": 94,
+            "output_tokens": 37,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 11267351600,
+              "load_duration": 10077300,
+              "prompt_eval_duration": 5775779000,
+              "eval_duration": 5454961000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-4",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5004\",\n  \"category\": \"product\",\n  \"urgent\": false,\n  \"item_count\": 1\n}",
+            "tool_calls": [],
+            "first_token_s": 6.263757900000201,
+            "total_s": 12.170282800005225,
+            "prompt_tokens": 102,
+            "output_tokens": 43,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 12169541400,
+              "load_duration": 9203600,
+              "prompt_eval_duration": 6248072000,
+              "eval_duration": 5906847000
+            }
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-5",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5005\",\n  \"category\": \"refund\",\n  \"urgent\": true,\n  \"item_count\": 4\n}",
+            "tool_calls": [],
+            "first_token_s": 6.470951999996032,
+            "total_s": 12.471184299996821,
+            "prompt_tokens": 102,
+            "output_tokens": 43,
+            "stop_reason": "stop",
+            "server": {
+              "total_duration": 12471350500,
+              "load_duration": 9680400,
+              "prompt_eval_duration": 6433861000,
+              "eval_duration": 6000741000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "rate_limited": false,
+      "calls": [
+        {
+          "kind": "warmup",
+          "case": "warmup",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Ready.",
+            "tool_calls": [],
+            "first_token_s": 4.938265800003137,
+            "total_s": 4.938450100002228,
+            "prompt_tokens": 7,
+            "output_tokens": 2,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "speed",
+          "case": "speed-1",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Welcome to the team! As a support agent, handling customer requests requires following our store policy consistently across ten specific categories: returns, damaged goods, late delivery, wrong items, gift cards, exchanges, warranty claims, cancellations, price changes, and large items.\n\nFor every single request, you must",
+            "tool_calls": [],
+            "first_token_s": 2.688882599999488,
+            "total_s": 2.870574699998542,
+            "prompt_tokens": 1373,
+            "output_tokens": 60,
+            "stop_reason": "MAX_TOKENS",
+            "server": {}
+          }
+        },
+        {
+          "kind": "speed",
+          "case": "speed-2",
+          "error": null,
+          "score": null,
+          "reply": {
+            "text": "Welcome to the team! Here is a quick guide to handling customer requests based on our store policy. \n\nFirst, two golden rules apply to every single interaction: \n1. **Never** promise a result before checking the request against the order record.\n2. **Never** share order",
+            "tool_calls": [],
+            "first_token_s": 0.6996044000043184,
+            "total_s": 0.9425818000017898,
+            "prompt_tokens": 1373,
+            "output_tokens": 60,
+            "stop_reason": "MAX_TOKENS",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-1001"
+                }
+              }
+            ],
+            "first_token_s": 4.300095899998269,
+            "total_s": 4.315571799997997,
+            "prompt_tokens": 231,
+            "output_tokens": 23,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-2040"
+                }
+              }
+            ],
+            "first_token_s": 6.007601199999044,
+            "total_s": 6.007777200000419,
+            "prompt_tokens": 230,
+            "output_tokens": 23,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-3",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-3307"
+                }
+              }
+            ],
+            "first_token_s": 4.579038800002309,
+            "total_s": 4.579192100005457,
+            "prompt_tokens": 232,
+            "output_tokens": 23,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "order-4",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "ORD-4215"
+                }
+              }
+            ],
+            "first_token_s": 1.4262745000014547,
+            "total_s": 1.4264406000002054,
+            "prompt_tokens": 246,
+            "output_tokens": 23,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "reason": "damaged",
+                  "order_id": "ORD-1102",
+                  "amount": 25.5
+                }
+              }
+            ],
+            "first_token_s": 1.5290808999998262,
+            "total_s": 1.529252100001031,
+            "prompt_tokens": 241,
+            "output_tokens": 36,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "reason": "late",
+                  "order_id": "ORD-2203",
+                  "amount": 40
+                }
+              }
+            ],
+            "first_token_s": 4.185595099996135,
+            "total_s": 4.188367299997481,
+            "prompt_tokens": 239,
+            "output_tokens": 35,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-3",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "reason": "wrong_item",
+                  "amount": 18.99,
+                  "order_id": "ORD-3304"
+                }
+              }
+            ],
+            "first_token_s": 0.7136768999989727,
+            "total_s": 0.7140311999974074,
+            "prompt_tokens": 247,
+            "output_tokens": 39,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "refund-4",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": true
+          },
+          "reply": {
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "issue_refund",
+                "arguments": {
+                  "amount": 60,
+                  "order_id": "ORD-4405",
+                  "reason": "damaged"
+                }
+              }
+            ],
+            "first_token_s": 0.91260340000008,
+            "total_s": 0.9129277000029106,
+            "prompt_tokens": 243,
+            "output_tokens": 34,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "none-1",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": null
+          },
+          "reply": {
+            "text": "I can help you check order statuses, process refunds, and answer questions about your purchases.",
+            "tool_calls": [],
+            "first_token_s": 0.8119374000016251,
+            "total_s": 0.8700341000003391,
+            "prompt_tokens": 229,
+            "output_tokens": 18,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "tool",
+          "case": "none-2",
+          "error": null,
+          "score": {
+            "correct_tool": true,
+            "correct_arguments": null
+          },
+          "reply": {
+            "text": "You're very welcome! Have a wonderful day, and feel free to reach out if you need anything else later.",
+            "tool_calls": [],
+            "first_token_s": 2.8023880000037025,
+            "total_s": 2.905083800003922,
+            "prompt_tokens": 231,
+            "output_tokens": 24,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-1",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5001\",\n  \"category\": \"refund\",\n  \"urgent\": false,\n  \"item_count\": 2\n}",
+            "tool_calls": [],
+            "first_token_s": 2.6008835999964504,
+            "total_s": 2.8104999999995925,
+            "prompt_tokens": 84,
+            "output_tokens": 42,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-2",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5002\",\n  \"category\": \"delivery\",\n  \"urgent\": true,\n  \"item_count\": 3\n}",
+            "tool_calls": [],
+            "first_token_s": 0.9969610999978613,
+            "total_s": 1.283203200000571,
+            "prompt_tokens": 86,
+            "output_tokens": 42,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-3",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": null,\n  \"category\": \"account\",\n  \"urgent\": false,\n  \"item_count\": 0\n}",
+            "tool_calls": [],
+            "first_token_s": 0.8015327999964938,
+            "total_s": 0.9937659999995958,
+            "prompt_tokens": 77,
+            "output_tokens": 36,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-4",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5004\",\n  \"category\": \"product\",\n  \"urgent\": false,\n  \"item_count\": 1\n}",
+            "tool_calls": [],
+            "first_token_s": 2.5581029999957536,
+            "total_s": 2.66041089999635,
+            "prompt_tokens": 85,
+            "output_tokens": 42,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        },
+        {
+          "kind": "structured",
+          "case": "json-5",
+          "error": null,
+          "score": {
+            "schema_valid": true,
+            "values_correct": true
+          },
+          "reply": {
+            "text": "{\n  \"order_id\": \"ORD-5005\",\n  \"category\": \"refund\",\n  \"urgent\": true,\n  \"item_count\": 4\n}",
+            "tool_calls": [],
+            "first_token_s": 2.662705899994762,
+            "total_s": 2.8151302999976906,
+            "prompt_tokens": 85,
+            "output_tokens": 42,
+            "stop_reason": "STOP",
+            "server": {}
+          }
+        }
+      ]
+    }
+  ]
+}
