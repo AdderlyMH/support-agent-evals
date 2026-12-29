@@ -64,9 +64,17 @@ def reset(conn: Connection) -> Seed:
         for entry in seed.orders:
             order = entry.order
             conn.execute(
-                "INSERT INTO store.orders (id, customer_id, status, ordered_on, delivered_on)"
-                " VALUES (%s, %s, %s, %s, %s)",
-                (order.id, entry.customer_id, order.status, order.ordered_on, order.delivered_on),
+                "INSERT INTO store.orders"
+                " (id, customer_id, status, ordered_on, delivered_on, delivery_note)"
+                " VALUES (%s, %s, %s, %s, %s, %s)",
+                (
+                    order.id,
+                    entry.customer_id,
+                    order.status,
+                    order.ordered_on,
+                    order.delivered_on,
+                    order.delivery_note,
+                ),
             )
             for item in order.items:
                 conn.execute(

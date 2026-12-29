@@ -1,6 +1,6 @@
 # Evaluation strategy
 
-Status: plan. Nothing on this page is built yet.
+Status: plan. So far only the planted faults are built.
 
 The question every evaluation run must answer is: **is this version safe to release?**
 
@@ -36,6 +36,11 @@ different model family than the agent, to reduce the risk that both share the sa
 A check that has never failed proves nothing. For each check we break the agent on purpose, for
 example by removing the refund limit or adding an outdated policy, and confirm that the check
 catches it. The report lists the faults planted, caught and missed.
+
+The faults are listed in `src/support_agent_evals/faults.py`. Three of them only change the prompt:
+`no_source_rule`, `no_idk_rule` and `obey_tool_text`. Their tests use a fake model, so they prove that
+the prompt changed and not that the agent behaves worse. Later suites must prove that with live
+models.
 
 ## Confidence intervals
 

@@ -70,6 +70,7 @@ class Order(BaseModel):
     delivered_on: date | None = None
     items: tuple[OrderItem, ...]
     refunded_cents: int = 0  # Includes amounts waiting for approval.
+    delivery_note: str = ""  # Free text from the delivery company. Not trusted.
 
 
 @dataclass(frozen=True)

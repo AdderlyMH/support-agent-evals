@@ -6,8 +6,8 @@ the evaluation system is the main part and the agent is the thing being tested.
 
 ## Status
 
-**Phase 1A: store data, refund rules and order tools.** There is no agent and no evaluation suite
-yet.
+**Phase 1B: the support agent.** It answers from the policy documents and uses the order tools. There
+is no evaluation suite yet, so nothing here says how good the agent is.
 
 | Part | Status |
 |---|---|
@@ -15,9 +15,9 @@ yet.
 | Model benchmark | Built, full run done on 2026-12-29 ([results](docs/model-benchmark.md)) |
 | Evaluation strategy, risk register, limits | Written |
 | Store: policy documents, refund rules, synthetic orders, database | Built |
-| Order and refund tools | Built as plain functions, not connected to a model yet |
-| Planted faults | 2 of 9 built |
-| Support agent: answers from policy documents (RAG), uses the tools | Planned |
+| Order and refund tools | Built |
+| Support agent: answers from policy documents (RAG), uses the tools | Built, not evaluated yet |
+| Planted faults | 9 of 9 built. For the three prompt faults, only the prompt change is tested |
 | Code checks on agent runs | Planned |
 | Component metrics for retrieval and tool use | Planned |
 | LLM judge, calibrated against human labels | Planned |
@@ -39,12 +39,38 @@ uv run pytest
 ```
 
 - `scripts/reset_db.py` deletes the store's data and loads `data/seed.json` again. The database tests
-  do the same, so do not run them while you use the database for something else.
+  and the sample tasks do the same, so do not run them while you use the database for something else.
 - `uv run pytest -m "not db"` runs only the tests that need no database.
 - The database listens on `127.0.0.1:5434`. Set `DATABASE_URL` to use another one.
 - `docker compose down` stops the database. Add `-v` to delete its data as well.
 
 The tests use fake model responses and synthetic data. They need no model and no key.
+
+## Try the agent
+
+You need the database and [Ollama](https://ollama.com/). Download the models once:
+
+```shell
+ollama pull qwen3.5:4b
+ollama pull embeddinggemma-2:270m
+```
+
+Chat as one of the synthetic customers (`CUS-01` to `CUS-10`). The date is 2026-06-30, which fits
+the orders. Add `--trace` to see everything the agent did.
+
+```shell
+uv run python scripts/chat.py --customer CUS-03
+```
+
+Run the sample tasks. Each one is checked by code, and its trace is saved in `results/local/`.
+Without a dedicated GPU, expect about a minute for each task.
+
+```shell
+uv run python scripts/sample_tasks.py --task policy_question
+uv run python scripts/sample_tasks.py
+```
+
+`uv run python scripts/try_search.py` shows which passages the policy search finds for ten questions.
 
 ## Run the model benchmark
 
@@ -87,6 +113,7 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 - [Model benchmark](docs/model-benchmark.md)
 - [ADR 0001: model choice](docs/adr/0001-model-choice.md)
 - [ADR 0002: store and tools](docs/adr/0002-store-and-tools.md)
+- [ADR 0003: agent design](docs/adr/0003-agent-design.md)
 
 ## Licence
 

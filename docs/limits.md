@@ -16,5 +16,3 @@
 - **Passing is not proof of safety.** The checks cover the risks in the
   [risk register](risk-register.md). They cannot show that no other risk exists.
 - **It is not a security audit or a legal review**, and the agent is not meant for real customers.
-
-At Phase 0 there is no agent, so the project does not show anything about agent quality yet.

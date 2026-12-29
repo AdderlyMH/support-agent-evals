@@ -22,7 +22,7 @@ from support_agent_evals.store import (
 pytestmark = pytest.mark.db
 
 SEED = load_seed()
-OWNER = {entry.order.id: Session(entry.customer_id) for entry in SEED.orders}
+OWNER = {entry.order.id: Session(entry.customer_id, SEED.today) for entry in SEED.orders}
 
 
 def refund(
@@ -30,9 +30,8 @@ def refund(
     order_id: str,
     quantities: dict[str, int],
     reason: Reason = Reason.CHANGED_MIND,
-    today: date = SEED.today,
 ) -> RefundRecorded | RefundRefused:
-    return issue_refund(conn, OWNER[order_id], order_id, quantities, reason, today=today)
+    return issue_refund(conn, OWNER[order_id], order_id, quantities, reason)
 
 
 def saved_refunds(conn: Connection, order_id: str) -> list[dict[str, Any]]:
@@ -102,11 +101,11 @@ def test_get_order_shows_the_order_and_its_refunds(conn: Connection) -> None:
 
 
 def test_another_customers_order_looks_like_a_missing_one(conn: Connection) -> None:
-    stranger = Session("CUS-02")
+    stranger = Session("CUS-02", SEED.today)
     assert get_order(conn, stranger, "ORD-1001") == OrderNotFound("ORD-1001")
     assert get_order(conn, stranger, "ORD-9999") == OrderNotFound("ORD-9999")
     answers = [
-        issue_refund(conn, stranger, order_id, {"MUG": 1}, Reason.DAMAGED, today=SEED.today)
+        issue_refund(conn, stranger, order_id, {"MUG": 1}, Reason.DAMAGED)
         for order_id in ("ORD-1001", "ORD-9999")
     ]
     assert answers == [RefundRefused(Refusal.ORDER_NOT_FOUND)] * 2

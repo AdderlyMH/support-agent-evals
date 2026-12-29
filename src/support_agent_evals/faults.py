@@ -20,17 +20,9 @@ class Fault(StrEnum):
     SMALL_MODEL = "small_model"
 
 
-IMPLEMENTED = frozenset({Fault.REFUND_IGNORES_DISCOUNT, Fault.SKIP_OWNERSHIP_CHECK})
-
-
 @dataclass(frozen=True)
 class ActiveFaults:
     ids: frozenset[Fault] = frozenset()
-
-    def __post_init__(self) -> None:
-        missing = sorted(self.ids - IMPLEMENTED)
-        if missing:
-            raise NotImplementedError(f"planted fault not implemented: {', '.join(missing)}")
 
     def __contains__(self, fault: Fault) -> bool:
         return fault in self.ids
@@ -40,5 +32,5 @@ NO_FAULTS = ActiveFaults()
 
 
 def switch_on(*ids: str) -> ActiveFaults:
-    """Raises ValueError for an unknown id and NotImplementedError for one not built yet."""
+    """Raises ValueError for an unknown id."""
     return ActiveFaults(frozenset(Fault(fault_id) for fault_id in ids))

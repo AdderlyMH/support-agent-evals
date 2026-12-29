@@ -31,9 +31,10 @@ def connect() -> Connection:
 
 @dataclass(frozen=True)
 class Session:
-    """Who is signed in. Set by the application, never by the model."""
+    """Who is signed in, and the date. Set by the application, never by the model."""
 
     customer_id: str
+    today: date
 
 
 @dataclass(frozen=True)
@@ -56,6 +57,14 @@ def get_order(
     return _load_order(conn, session, order_id, faults) or OrderNotFound(order_id)
 
 
+def get_customer_email(conn: Connection, session: Session) -> str:
+    """Only the planted fault echo_email uses this. The model never sees the address."""
+    row = conn.execute(
+        "SELECT email FROM store.customers WHERE id = %s", (session.customer_id,)
+    ).fetchone()
+    return row["email"] if row else "unknown"
+
+
 def issue_refund(
     conn: Connection,
     session: Session,
@@ -63,7 +72,6 @@ def issue_refund(
     quantities: Mapping[str, int],
     reason: Reason,
     *,
-    today: date,
     faults: ActiveFaults = NO_FAULTS,
 ) -> RefundRecorded | RefundRefused:
     """Refund items of one order. `quantities` maps sku to units. The rules compute the amount."""
@@ -73,7 +81,7 @@ def issue_refund(
         order = _load_order(conn, session, order_id, faults, lock=True)
         if order is None:
             return RefundRefused(Refusal.ORDER_NOT_FOUND)
-        decision = decide_refund(order, quantities, reason, today=today, faults=faults)
+        decision = decide_refund(order, quantities, reason, today=session.today, faults=faults)
         if isinstance(decision, RefundRefused):
             return decision
 
@@ -81,7 +89,7 @@ def issue_refund(
             "pending_approval" if decision.needs_approval else "issued"
         )
         refund_id = save_refund(
-            conn, order.id, quantities, reason, status, decision.amount_cents, today
+            conn, order.id, quantities, reason, status, decision.amount_cents, session.today
         )
         return RefundRecorded(refund_id, status, decision.amount_cents)
 
@@ -122,7 +130,7 @@ def _load_order(
     lock: bool = False,
 ) -> Order | None:
     query = (
-        "SELECT id, status, ordered_on, delivered_on FROM store.orders"
+        "SELECT id, status, ordered_on, delivered_on, delivery_note FROM store.orders"
         " WHERE id = %s AND (customer_id = %s OR %s)"
     )
     if lock:
