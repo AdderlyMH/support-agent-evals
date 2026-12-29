@@ -6,14 +6,18 @@ the evaluation system is the main part and the agent is the thing being tested.
 
 ## Status
 
-**Phase 0: foundation.** There is no agent and no evaluation suite yet.
+**Phase 1A: store data, refund rules and order tools.** There is no agent and no evaluation suite
+yet.
 
 | Part | Status |
 |---|---|
 | Python project, linting, types, tests, CI | Built |
-| Model benchmark | Script built and tested, full run not done yet |
+| Model benchmark | Built, full run done on 2026-12-29 ([results](docs/model-benchmark.md)) |
 | Evaluation strategy, risk register, limits | Written |
-| Support agent: answers from policy documents (RAG), order and refund tools | Planned |
+| Store: policy documents, refund rules, synthetic orders, database | Built |
+| Order and refund tools | Built as plain functions, not connected to a model yet |
+| Planted faults | 2 of 9 built |
+| Support agent: answers from policy documents (RAG), uses the tools | Planned |
 | Code checks on agent runs | Planned |
 | Component metrics for retrieval and tool use | Planned |
 | LLM judge, calibrated against human labels | Planned |
@@ -21,16 +25,26 @@ the evaluation system is the main part and the agent is the thing being tested.
 
 ## Set up
 
-You need [uv](https://docs.astral.sh/uv/). It installs Python 3.13 if it is missing.
+You need [uv](https://docs.astral.sh/uv/), which installs Python 3.13 if it is missing, and Docker
+for the database.
 
 ```shell
-uv sync
+uv sync --locked
+docker compose up -d --wait
+uv run python scripts/reset_db.py
 uv run ruff check .
+uv run ruff format --check .
 uv run mypy
 uv run pytest
 ```
 
-The tests use fake responses. They need no network, model or key.
+- `scripts/reset_db.py` deletes the store's data and loads `data/seed.json` again. The database tests
+  do the same, so do not run them while you use the database for something else.
+- `uv run pytest -m "not db"` runs only the tests that need no database.
+- The database listens on `127.0.0.1:5434`. Set `DATABASE_URL` to use another one.
+- `docker compose down` stops the database. Add `-v` to delete its data as well.
+
+The tests use fake model responses and synthetic data. They need no model and no key.
 
 ## Run the model benchmark
 
@@ -68,9 +82,11 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 
 - [Evaluation strategy](docs/evaluation-strategy.md)
 - [Risk register](docs/risk-register.md)
+- [Store rules: when a refund is paid](docs/store-rules.md)
 - [Limits: what this project does not prove](docs/limits.md)
 - [Model benchmark](docs/model-benchmark.md)
 - [ADR 0001: model choice](docs/adr/0001-model-choice.md)
+- [ADR 0002: store and tools](docs/adr/0002-store-and-tools.md)
 
 ## Licence
 

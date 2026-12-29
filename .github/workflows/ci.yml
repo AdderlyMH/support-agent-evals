@@ -17,6 +17,21 @@ jobs:
     name: checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      db:
+        # Keep this tag the same as in docker-compose.yml. A test compares them.
+        image: pgvector/pgvector:1.0.0-pg18-trixie
+        env:
+          POSTGRES_USER: support
+          POSTGRES_DB: support
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - "127.0.0.1:5434:5432"
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U support"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

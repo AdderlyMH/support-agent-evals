@@ -8,6 +8,7 @@ license-files = ["LICENSE"]
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "httpx>=0.28",
+    "psycopg[binary]>=3.3",
     "pydantic>=2.11",
 ]
 
@@ -44,3 +45,4 @@ plugins = ["pydantic.mypy"]
 testpaths = ["tests"]
 pythonpath = ["scripts"]
 addopts = "-ra --strict-markers --strict-config"
+markers = ["db: needs the PostgreSQL database from docker-compose.yml"]
