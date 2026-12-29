@@ -1,1 +1,77 @@
 # support-agent-evals
+
+A small customer-support agent for a fictional online store, and the evaluation system that decides
+whether a new version is safe to release. It is a portfolio project about AI quality assurance, so
+the evaluation system is the main part and the agent is the thing being tested.
+
+## Status
+
+**Phase 0: foundation.** There is no agent and no evaluation suite yet.
+
+| Part | Status |
+|---|---|
+| Python project, linting, types, tests, CI | Built |
+| Model benchmark | Script built and tested, full run not done yet |
+| Evaluation strategy, risk register, limits | Written |
+| Support agent: answers from policy documents (RAG), order and refund tools | Planned |
+| Code checks on agent runs | Planned |
+| Component metrics for retrieval and tool use | Planned |
+| LLM judge, calibrated against human labels | Planned |
+| Release gate and report | Planned |
+
+## Set up
+
+You need [uv](https://docs.astral.sh/uv/). It installs Python 3.13 if it is missing.
+
+```shell
+uv sync
+uv run ruff check .
+uv run mypy
+uv run pytest
+```
+
+The tests use fake responses. They need no network, model or key.
+
+## Run the model benchmark
+
+Nothing here needs an AI assistant. The script measures, scores and writes the table by itself.
+
+1. Install [Ollama](https://ollama.com/), start it, and download the models:
+   `ollama pull qwen3.5:4b`, `ollama pull qwen3.5:9b`, `ollama pull gemma4:12b`.
+2. Optional: set `GEMINI_API_KEY` in your shell to include Gemini. The script does not read `.env`.
+   Without a key, Gemini is skipped.
+3. Prepare the computer, because this changes the speed results:
+   - Plug in the charger and stop the computer from going to sleep.
+   - Pause file syncing (such as OneDrive) and close the browser and other heavy programs.
+   - Aim for at least 10 GB of free RAM and a CPU that is almost idle before you start.
+4. Send one prompt to a local model and one to Gemini. Both should end with
+   `correct_tool=True correct_arguments=True`:
+
+   ```shell
+   uv run python scripts/bench_models.py --smoke
+   uv run python scripts/bench_models.py --smoke gemini-3.5-flash-lite
+   ```
+
+5. Run everything once, and leave the computer alone until it prints `wrote ...`:
+
+   ```shell
+   uv run python scripts/bench_models.py
+   ```
+
+   Without a dedicated GPU this can take more than half an hour. Results are saved only at the end,
+   so stopping early loses them. Lines that say `failed` are recorded, and the run continues.
+6. Read [docs/model-benchmark.md](docs/model-benchmark.md). Raw results are in
+   `results/bench/<date>.json`. A second run on the same day replaces the first.
+7. Copy the table into [ADR 0001](docs/adr/0001-model-choice.md) and apply the rules written there.
+
+## Documents
+
+- [Evaluation strategy](docs/evaluation-strategy.md)
+- [Risk register](docs/risk-register.md)
+- [Limits: what this project does not prove](docs/limits.md)
+- [Model benchmark](docs/model-benchmark.md)
+- [ADR 0001: model choice](docs/adr/0001-model-choice.md)
+
+## Licence
+
+[MIT](LICENSE)

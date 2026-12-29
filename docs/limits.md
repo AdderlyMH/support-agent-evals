@@ -1,0 +1,20 @@
+# Limits: what this project does not prove
+
+- **All data is synthetic.** The store, customers, orders and policies are invented. Real customers
+  write in ways that invented data does not cover.
+- **Traffic is simulated.** Results say nothing about real load, real usage patterns or how quality
+  changes over time with real users.
+- **Stakeholders are role-played.** Approvals, priorities and risk decisions were not made by a real
+  business, legal or support team.
+- **Samples are small.** Small differences between versions or models may be chance. Reports state
+  the sample size and uncertainty, but that does not make a small sample representative.
+- **Human labels may come from one person.** Agreement with one labeller is not agreement with a
+  team of experts.
+- **Speed results describe one computer** under the conditions of that day. They do not predict
+  another machine.
+- **Hosted models can change** without notice, so results from an API may not be repeatable.
+- **Passing is not proof of safety.** The checks cover the risks in the
+  [risk register](risk-register.md). They cannot show that no other risk exists.
+- **It is not a security audit or a legal review**, and the agent is not meant for real customers.
+
+At Phase 0 there is no agent, so the project does not show anything about agent quality yet.
