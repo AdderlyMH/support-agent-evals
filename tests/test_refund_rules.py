@@ -71,6 +71,13 @@ def test_final_sale_and_opened_items(item: dict[str, Any], refusal: Refusal) -> 
         assert decide(order, reason=reason) == RefundAllowed(1000, needs_approval=True)
 
 
+def test_every_damaged_or_wrong_item_needs_approval() -> None:
+    """Also an unopened item far below the limit."""
+    for reason in Reason:
+        claimed = reason in (Reason.DAMAGED, Reason.WRONG_ITEM)
+        assert decide(make_order(), reason=reason) == RefundAllowed(1000, needs_approval=claimed)
+
+
 def test_one_refused_item_refuses_the_whole_request() -> None:
     order = make_order({}, {"sku": "B", "final_sale": True})
     assert decide(order, {"A": 1, "B": 1}) == RefundRefused(Refusal.FINAL_SALE, "B")

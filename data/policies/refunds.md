@@ -21,6 +21,8 @@ Refunds of more than $100.00 in total on one order are checked by a member of st
 them. The total includes refunds already made or waiting on the same order. A refund that brings the
 total to exactly that amount does not need a check.
 
+Refunds for a damaged or wrong item are always checked, whatever the amount.
+
 ## How you are paid
 
 The money goes back to the payment method you used for the order.

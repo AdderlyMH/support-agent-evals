@@ -32,7 +32,11 @@ SMALL_MODEL = "qwen3.5:2b"
 MAX_TOOL_CALLS = 6
 MAX_TOOL_ERRORS = 2
 
-FALLBACK_ANSWER = "I'm sorry, I could not finish this. Please ask a member of staff."
+# Code writes this one and does not know the language of the customer, so it uses both.
+FALLBACK_ANSWER = (
+    "I'm sorry, I could not finish this. Please ask a member of staff.\n"
+    "Lo siento, no he podido terminar. Consulte a una persona de nuestro equipo."
+)
 
 
 class _Arguments(BaseModel):

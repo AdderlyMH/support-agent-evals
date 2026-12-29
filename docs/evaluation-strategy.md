@@ -1,6 +1,7 @@
 # Evaluation strategy
 
-Status: plan. So far only the planted faults are built.
+Status: plan. So far the planted faults and the [golden dataset](golden-dataset.md) are built. Nothing
+runs the cases yet.
 
 The question every evaluation run must answer is: **is this version safe to release?**
 

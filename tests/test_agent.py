@@ -17,8 +17,10 @@ from support_agent_evals.agent import (
     SearchPolicyArguments,
     check_citations,
 )
+from support_agent_evals.faults import NO_FAULTS
 from support_agent_evals.gateway import ChatReply, ModelError, ToolCall
 from support_agent_evals.policy_search import index_policies
+from support_agent_evals.prompts import system_prompt
 from support_agent_evals.store import Connection, Session
 
 TODAY = date(2026, 6, 30)
@@ -132,6 +134,13 @@ def test_the_date_comes_from_the_session(conn: Connection) -> None:
     answer = Agent(conn, gateway, later).ask("Refund my blanket")
     assert answer.trace.tool_calls[0].result["reason"] == "window_closed"
     assert "Today is 2026-08-29." in answer.trace.system_prompt
+
+
+def test_the_prompt_asks_for_the_language_of_the_customer() -> None:
+    """This proves only what the prompt says, not what a model does."""
+    prompt = system_prompt(TODAY, NO_FAULTS)
+    assert "in the language the customer writes in, English or Spanish" in prompt
+    assert "No lo sé" in prompt
 
 
 @pytest.mark.db
