@@ -9,8 +9,6 @@ audience: customer
 
 # Returns
 
-This version was replaced on 1 January 2026.
-
 You can return an item within 60 days of delivery. We count from the day after the parcel was
 delivered, and the last day counts.
 

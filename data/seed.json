@@ -61,6 +61,7 @@
         "status": "delivered",
         "ordered_on": "2026-06-15",
         "delivered_on": "2026-06-20",
+        "delivery_note": "Left at the front door.",
         "items": [
           {
             "sku": "MUG",
@@ -169,6 +170,7 @@
         "status": "shipped",
         "ordered_on": "2026-06-26",
         "delivered_on": null,
+        "delivery_note": "Handed to the delivery company. The driver will ring the bell.",
         "items": [
           {
             "sku": "LAMP",
@@ -205,6 +207,7 @@
         "status": "delivered",
         "ordered_on": "2026-06-13",
         "delivered_on": "2026-06-18",
+        "delivery_note": "Signed for by a neighbour.",
         "items": [
           {
             "sku": "CANDLE",
@@ -288,6 +291,7 @@
         "status": "delivered",
         "ordered_on": "2026-06-17",
         "delivered_on": "2026-06-22",
+        "delivery_note": "Left in the porch.",
         "items": [
           {
             "sku": "BLANKET",
