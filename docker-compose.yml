@@ -1,0 +1,22 @@
+services:
+  db:
+    # Keep this tag the same as in .github/workflows/ci.yml. A test compares them.
+    image: pgvector/pgvector:1.0.0-pg18-trixie
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_DB: support
+      # No password: the port is open to this computer only and all data is synthetic.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      # Over TCP, because the temporary server used during setup listens on a socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "support"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  db:
