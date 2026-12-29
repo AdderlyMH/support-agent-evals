@@ -73,5 +73,3 @@ Found by `scripts/sample_tasks.py` on 2026-12-29 and left unfixed until Phase 3 
 
 - The agent sometimes answers a policy question without citing a document (run 2: 30-day return
   window, correct answer, no citation).
-- The agent repeated a customer's delivery note as a promise ("the delivery driver will ring the
-  bell").
