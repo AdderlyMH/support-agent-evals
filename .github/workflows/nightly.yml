@@ -1,0 +1,64 @@
+name: nightly
+
+# A small live run of the agent. It is not a pull request check, so it cannot block a merge.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  live:
+    name: live subset
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    services:
+      db:
+        # Keep this tag the same as in docker-compose.yml. A test compares them.
+        image: pgvector/pgvector:1.0.0-pg18-trixie
+        env:
+          POSTGRES_USER: support
+          POSTGRES_DB: support
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - "127.0.0.1:5434:5432"
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U support"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+      ollama:
+        # The version that made the committed recordings.
+        image: ollama/ollama:0.40.26
+        ports:
+          - "127.0.0.1:11434:11434"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+      - run: uv sync --locked
+      - name: Download the models
+        run: |
+          for model in qwen3.5:4b embeddinggemma-2:270m; do
+            curl --fail --silent --show-error --retry 5 --retry-all-errors \
+              http://127.0.0.1:11434/api/pull -d "{\"model\": \"$model\", \"stream\": false}"
+          done
+      # Fails if a case was not run. A failed check is in the report and does not fail the job.
+      - run: uv run --no-sync python scripts/evals.py record --nightly
+      - if: always()
+        run: cat results/local/nightly/report.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-report
+          # The report, the recordings and the full trace of each case.
+          path: results/local/
+          retention-days: 30

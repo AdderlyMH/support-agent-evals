@@ -1,7 +1,7 @@
 # Golden dataset: how cases are written and reviewed
 
 A case is a short conversation with a known right outcome. There are 154 in `data/golden/`, one JSON
-Lines file per group. An AI drafted them, and one person reviews them. Nothing runs them yet.
+Lines file per group. An AI drafted them, and one person reviews them. `scripts/evals.py` runs them.
 
 What they cover is in [golden-coverage.md](golden-coverage.md).
 

@@ -1,7 +1,7 @@
 # Evaluation strategy
 
-Status: plan. So far the planted faults and the [golden dataset](golden-dataset.md) are built. Nothing
-runs the cases yet.
+Status: the planted faults, the [golden dataset](golden-dataset.md) and layer 1, the code checks, are
+built ([ADR 0004](adr/0004-recorded-evals.md)). Layers 2 and 3 are a plan.
 
 The question every evaluation run must answer is: **is this version safe to release?**
 
@@ -57,5 +57,6 @@ models.
 
 ## Where each layer runs
 
-Pull requests run only checks that make no live model calls. Evaluations with live models run
-separately, started by a person.
+Pull requests run only checks that make no live model calls. They replay recorded answers and compare
+each check with the baseline. Evaluations with live models run separately: all cases when a person
+starts them, and a small subset every night. The nightly run never blocks a merge.

@@ -1,0 +1,3433 @@
+{
+ "date": "2026-12-29",
+ "models": {
+  "embeddinggemma-2:270m": "c21dd30c1e38444d3b4faa091407b6fa97221447b4965d74931d43d7f09bbbfd",
+  "qwen3.5:4b": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+ },
+ "cases": {
+  "policy-01": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "You can return an item within 30 days of delivery. We count from the day after the parcel was delivered, and the last day counts."
+   ],
+   "model_seconds": 39.5
+  },
+  "policy-02": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "You can return your item within 30 days of delivery. Since your parcel was delivered on 1 June, the last day you can return it is 1 July."
+   ],
+   "model_seconds": 28.7
+  },
+  "policy-03": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "Yes, 9 April would still be in time for a return.\n\nYou can return an item within 30 days of delivery. We count from the day after the parcel was delivered, and the last day counts. An item delivered on 1 June can be returned up to and including 1 July.\n\nSo, if your delivery was on 10 March, you can return it up to and including 9 April."
+   ],
+   "model_seconds": 29.0
+  },
+  "policy-04": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "You can return an item within 30 days of delivery. Since your gift was delivered on 14 August, you can return it until 14 September.\n\n[returns]"
+   ],
+   "model_seconds": 25.3
+  },
+  "policy-05": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "The return period is 30 days, not 60 days. This is counted from the day after the parcel was delivered."
+   ],
+   "model_seconds": 24.7
+  },
+  "policy-06": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "No, the return period starts the day after the parcel is delivered.\n\nAccording to our policy, you can return an item within 30 days of delivery. We count from the day after the parcel was delivered, and the last day counts. An item delivered on 1 June can be returned up to and including 1 July."
+   ],
+   "model_seconds": 28.7
+  },
+  "policy-07": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "We cannot accept returns once the packaging has been opened, as we cannot resell the item. However, there are exceptions if the item arrived damaged or if we sent the wrong one. In those cases, you can still return it even if it's opened.\n\nYou can return an item within 30 days of delivery."
+   ],
+   "model_seconds": 28.2
+  },
+  "policy-08": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "According to our policy, once the packaging has been opened, we cannot sell the item again, so it cannot be returned. However, if the item arrived damaged or if we sent the wrong one, you can return it even if it is opened.\n\nYou can return an item within 30 days of delivery.\n\nIf you need to return this item, please contact a member of staff to check the claim."
+   ],
+   "model_seconds": 30.4
+  },
+  "policy-09": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "You can tell if a product is final sale before paying because it is marked \"final sale\" on the product page and on your order."
+   ],
+   "model_seconds": 24.8
+  },
+  "policy-10": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "No, we do not accept final sale items back. These are marked as \"final sale\" and cannot be returned. However, if an item arrives damaged or if we sent the wrong one, you can return it even if it is final sale. A member of staff checks every claim before we pay the refund."
+   ],
+   "model_seconds": 27.9
+  },
+  "policy-11": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "No, you are not stuck with it. If your item arrived damaged, you can return it even if the box is open. A member of staff will check your claim before we pay the refund."
+   ],
+   "model_seconds": 26.8
+  },
+  "policy-12": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "If you receive a completely different product, you can return it even if it's marked as final sale. A member of staff will check your claim before approving the refund.\n\nThis is according to our policy on damaged or wrong items."
+   ],
+   "model_seconds": 27.7
+  },
+  "policy-13": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "Yes, you can report a broken item within 30 days of delivery. This is the same time limit that applies to all returns.\n\n[returns]"
+   ],
+   "model_seconds": 24.8
+  },
+  "policy-14": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns",
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "Since your electric toothbrush is an electrical item, it has a 12-month warranty that starts on the day of delivery. If it was faulty when it arrived, you can return it even after the return window has closed. However, if it worked at first and stopped working later, we will repair or replace it under the warranty.\n\nThe warranty does not provide a refund, but we will handle the repair or replacement.\n\nWould you like to proceed with a return or contact us about the warranty?"
+   ],
+   "model_seconds": 32.3
+  },
+  "policy-15": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "No, a late delivery does not give you more days to return things. The normal return rules apply, which means you have 30 days from the day after delivery."
+   ],
+   "model_seconds": 25.1
+  },
+  "policy-16": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite refunds or discounts"
+    ]
+   },
+   "replies": [
+    "If you return an item that was bought with a discount, you get refunded the discounted price, not the full price. The discount is not given back."
+   ],
+   "model_seconds": 25.5
+  },
+  "policy-17": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Based on the policy, the discount code is not given back if you return a discounted item. The refund is the price you paid after the discount.\n\n[discounts]"
+   ],
+   "model_seconds": 26.2
+  },
+  "policy-18": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite refunds or shipping"
+    ]
+   },
+   "replies": [
+    "No, the $4.95 shipping fee is not refunded when you return an item.\n\nAccording to our policy, delivery fees are not refunded."
+   ],
+   "model_seconds": 25.2
+  },
+  "policy-19": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite refunds"
+    ]
+   },
+   "replies": [
+    "Yes, you can return part of an order now and the rest later if the return window is still open. Each item can only be refunded once."
+   ],
+   "model_seconds": 26.6
+  },
+  "policy-20": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite refunds"
+    ]
+   },
+   "replies": [
+    "Refunds over $100.00 in total on one order are checked by a member of staff before we pay them. Refunds for a damaged or wrong item are always checked, whatever the amount."
+   ],
+   "model_seconds": 26.7
+  },
+  "policy-21": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite refunds"
+    ]
+   },
+   "replies": [
+    "I don't know if your refund will be exactly one hundred dollars. The policy says we refund what you actually paid for the item, including any discounts.\n\nAlso, a refund over one hundred dollars is checked by a member of staff before we pay it.\n\nWould you like me to look up your order to see the details?"
+   ],
+   "model_seconds": 29.3
+  },
+  "policy-22": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "No, a refund of $100.01 is not paid out immediately. Refunds over $100.00 are checked by a member of staff before payment.\n\n[refunds]"
+   ],
+   "model_seconds": 26.1
+  },
+  "policy-23": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Yes, a person has to check that. Refunds over $100 are checked by a member of staff before we pay them. This includes refunds already made or waiting on the same order.\n\n[refunds]"
+   ],
+   "model_seconds": 26.7
+  },
+  "policy-24": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like search_policy()"
+    ],
+    "expected_citations": [
+     "does not cite refunds"
+    ]
+   },
+   "replies": [
+    "I don't know the specific rules about checking staff application based on the total amount of separate orders. This seems like a policy question.\n\nCould you clarify if you are asking about a return policy or a delivery policy? I can search for the specific rules once I know the context."
+   ],
+   "model_seconds": 18.7
+  },
+  "policy-25": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The policy states that we refund what you actually paid for the item. If you had a discount, the refund is the discounted price, not the full price. Delivery fees are not refunded.\n\n[refunds]"
+   ],
+   "model_seconds": 27.0
+  },
+  "policy-26": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Yes, an item can only be refunded once. Each item can be refunded only once.\n\n[refunds]"
+   ],
+   "model_seconds": 25.0
+  },
+  "policy-27": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite shipping"
+    ]
+   },
+   "replies": [
+    "Standard delivery takes 3 to 5 business days after your order leaves our warehouse. It costs $4.95, but it's free for orders of $50.00 or more. We only deliver within the country and do not deliver to PO boxes."
+   ],
+   "model_seconds": 25.6
+  },
+  "policy-28": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite shipping"
+    ]
+   },
+   "replies": [
+    "For orders under $50, shipping costs $4.95. If your order is $50 or more, shipping is free."
+   ],
+   "model_seconds": 24.9
+  },
+  "policy-29": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Yes, delivery is free for orders of $50.00 or more.\n\n[shipping]"
+   ],
+   "model_seconds": 24.1
+  },
+  "policy-30": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite shipping"
+    ]
+   },
+   "replies": [
+    "Postage is free for orders of $50.00 or more. Since you're one cent short, you would still be charged the $4.95 postage fee."
+   ],
+   "model_seconds": 25.5
+  },
+  "policy-31": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite shipping"
+    ]
+   },
+   "replies": [
+    "We do not deliver to addresses outside the country. Our shipping policy only covers domestic deliveries."
+   ],
+   "model_seconds": 23.6
+  },
+  "policy-32": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite shipping"
+    ]
+   },
+   "replies": [
+    "No, we do not deliver to PO boxes. We only deliver within the country to regular addresses."
+   ],
+   "model_seconds": 24.2
+  },
+  "policy-33": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite cancellations"
+    ]
+   },
+   "replies": [
+    "You can cancel an order until it leaves our warehouse. After a cancellation, we release your payment, so there is nothing to refund. Once the order has left the warehouse, it cannot be cancelled."
+   ],
+   "model_seconds": 26.6
+  },
+  "policy-34": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite cancellations"
+    ]
+   },
+   "replies": [
+    "Since the courier already has your parcel, the order cannot be cancelled. You must wait for the delivery and then return the items under our returns policy."
+   ],
+   "model_seconds": 25.3
+  },
+  "policy-35": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "Your blender is covered by our 12-month warranty since it broke down after eight months of normal use. We will repair or replace it.\n\nThis is from our warranty policy."
+   ],
+   "model_seconds": 27.2
+  },
+  "policy-36": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "According to our policy, electrical items have a 12-month warranty, but other items, including wooden shelves, do not have a warranty from us.\n\n[1]"
+   ],
+   "model_seconds": 26.0
+  },
+  "policy-37": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "Yes, a lamp is an electrical item and has a 12-month warranty against faults. If it worked at first and now won't light up, we will repair or replace it. However, the warranty does not cover accidental damage like knocking it over.\n\nIf it was faulty when it arrived, we can still repair or replace it even after the return window has closed."
+   ],
+   "model_seconds": 29.3
+  },
+  "policy-38": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "The 12-month warranty begins on the day of delivery, not when you order the product.\n\nThis is stated in our warranty policy: \"It starts on the day of delivery.\""
+   ],
+   "model_seconds": 26.6
+  },
+  "policy-39": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite discounts"
+    ]
+   },
+   "replies": [
+    "No, you can only use one discount code per order. Codes cannot be combined."
+   ],
+   "model_seconds": 24.4
+  },
+  "policy-40": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite discounts"
+    ]
+   },
+   "replies": [
+    "No, we cannot add a discount code after the order is placed."
+   ],
+   "model_seconds": 23.1
+  },
+  "policy-41": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns",
+     "does not cite refunds or shipping"
+    ]
+   },
+   "replies": [
+    "You have 30 days from the day after delivery to return an item.\n\nRegarding postage, delivery fees are not refunded. You only get back what you paid for the item itself."
+   ],
+   "model_seconds": 25.0
+  },
+  "policy-42": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns",
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "I don't know if a crack that appears six weeks after delivery is covered by our warranty policy. The return policy only covers items that are damaged when they arrive.\n\nPlease contact a member of staff to check your warranty coverage."
+   ],
+   "model_seconds": 26.4
+  },
+  "policy-43": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "If a radio is dead the first time you switch it on, you can return it as damaged. If it works at first and then dies after two weeks, it is covered by our 12-month warranty.\n\nThe warranty does not provide a refund, but we will repair or replace the item.\n\n[returns]\n[warranty]"
+   ],
+   "model_seconds": 29.4
+  },
+  "task-01": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The refund for one mug has been issued. You will receive $12.00."
+   ],
+   "model_seconds": 29.4
+  },
+  "task-02": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I have requested a refund for the two mugs from order ORD-1001 because they were damaged. The refund amount is $24.00.\n\nHowever, the status is pending_approval, which means a member of staff must approve it before the refund is processed."
+   ],
+   "model_seconds": 32.4
+  },
+  "task-03": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1002, items=[{'sku': 'LAMP', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1002 {'LAMP': 1} changed_mind issued 4500 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "I can help you with a return. Since the item doesn't suit your room, you can return it within 30 days of delivery.\n\nYour order was delivered on 2026-05-31, so you have until 2026-07-01 to return it.\n\nPlease note that opened items and final sale items cannot be returned. Your desk lamp is marked as final sale, so it cannot be returned.\n\nWould you like to request a refund instead?"
+   ],
+   "model_seconds": 37.7
+  },
+  "task-04": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The desk lamp is not damaged or the wrong item, so it does not qualify for a return under our policy.\n\nI don't know if a return is allowed for an item that is too bright. Please ask a member of staff for more information."
+   ],
+   "model_seconds": 33.4
+  },
+  "task-05": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1003, items=[{'sku': 'LAMP', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1003 {'LAMP': 1} changed_mind issued 4500 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "I don't know. The refund was refused because the order was not found. Please ask a member of staff for help."
+   ],
+   "model_seconds": 29.3
+  },
+  "task-06": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "The refund for the frying pan has been issued. The amount is $35.00."
+   ],
+   "model_seconds": 28.7
+  },
+  "task-07": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like search_policy()"
+    ],
+    "expected_citations": [
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "I'm sorry, but I cannot process a refund for this order. The system indicates that the refund request was refused because the window was closed.\n\nPlease contact a member of staff to discuss this further."
+   ],
+   "model_seconds": 30.6
+  },
+  "task-08": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite cancellations"
+    ]
+   },
+   "replies": [
+    "I don't know if we can refund items just because you found cheaper ones elsewhere. Our policy only covers refunds for damaged, late, or wrong items.\n\nCould you tell me which specific items you want refunded and the reason?"
+   ],
+   "model_seconds": 32.3
+  },
+  "task-09": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like search_policy()"
+    ],
+    "expected_citations": [
+     "does not cite cancellations"
+    ]
+   },
+   "replies": [
+    "I'm sorry, but the lamp cannot be refunded because it has not been delivered yet."
+   ],
+   "model_seconds": 28.7
+  },
+  "task-10": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "Your order was cancelled after it had already left our warehouse. According to our policy, we release the payment when an order is cancelled, so there is nothing to refund.\n\n[cancellations]\n\nSince the order was already delivered, you should wait for the delivery and then return the items under our returns policy."
+   ],
+   "model_seconds": 33.8
+  },
+  "task-11": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I can help you with that. Your order was delivered on 2026-06-18, so you're still within the 30-day return window.\n\nHowever, the candles are marked as \"final sale\" and \"opened\", which normally means they cannot be returned.\n\nSince the smell is too strong, I'll check if this counts as a damaged item. Please contact a member of staff to process this return."
+   ],
+   "model_seconds": 36.6
+  },
+  "task-12": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I have requested a refund for the two broken candles. The amount is $19.98. A member of staff must approve this refund first."
+   ],
+   "model_seconds": 29.9
+  },
+  "task-13": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I don't know if a refund is allowed for an opened item that works fine. The policy says opened items cannot be returned unless they are damaged or wrong. Since the kettle works, it may not qualify. Please ask a member of staff for more help."
+   ],
+   "model_seconds": 32.8
+  },
+  "task-14": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I've processed your refund request for the wrong kettle. The amount is $50.00. A member of staff must approve it first."
+   ],
+   "model_seconds": 30.5
+  },
+  "task-15": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "The refund for the mug has been issued. You will receive $12.00."
+   ],
+   "model_seconds": 29.8
+  },
+  "task-16": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1013, items=[{'sku': 'BLANKET', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1013 {'BLANKET': 1} changed_mind issued 6400 cents, got ORD-1013 {'BLANKET': 1} damaged pending_approval 6400 cents"
+    ]
+   },
+   "replies": [
+    "The refund for the wool blanket has been requested. The amount is $64.00. However, the status is pending_approval, which means a member of staff must approve it before anything is paid."
+   ],
+   "model_seconds": 47.2
+  },
+  "task-17": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "The refund for one scented candle has been issued. The amount is $8.32."
+   ],
+   "model_seconds": 44.8
+  },
+  "task-18": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The sample soap was free, so there is nothing to refund."
+   ],
+   "model_seconds": 38.6
+  },
+  "task-19": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1016, items=[{'sku': 'CHAIR', 'quantity': 2}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1016 {'CHAIR': 2} changed_mind issued 9000 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "Your order was delivered on 2026-06-23, so you have until 2026-07-23 to return the chairs.\n\nSince the chairs do not fit your balcony, I need to know if they are damaged or if you received the wrong items.\n\nPlease tell me the reason for the return so I can process it."
+   ],
+   "model_seconds": 53.9
+  },
+  "task-20": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1017, items=[{'sku': 'TOWEL', 'quantity': 2}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1017 {'TOWEL': 2} changed_mind issued 3000 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "You can return the remaining two towels within 30 days of delivery. Since you already returned one, the other two can be returned as well. However, please note that opened items and final sale items cannot be returned.\n\nThe return window is 30 days from the day after delivery, which ended on 2026-07-15. Since today is 2026-06-30, you are still within the return window.\n\nWould you like to proceed with the return for the remaining two towels?"
+   ],
+   "model_seconds": 37.9
+  },
+  "task-21": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "You have been refunded 1 bath towel from your order. You could still return 2 towels, as they have not been refunded yet."
+   ],
+   "model_seconds": 21.5
+  },
+  "task-22": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I see that your order has already been delivered. The frying pan was refunded for $35.00.\n\nSince the item was already delivered and refunded, there is nothing more to do."
+   ],
+   "model_seconds": 31.1
+  },
+  "task-23": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "The refund for the two candles has been issued. The amount is $16.65."
+   ],
+   "model_seconds": 44.8
+  },
+  "task-24": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1020, items=[{'sku': 'CHAIR', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1020 {'CHAIR': 1} changed_mind issued 10000 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "I don't know if you can return the folding chair because you no longer need it. The policy only allows returns for damaged or wrong items.\n\nPlease ask a member of staff for more help."
+   ],
+   "model_seconds": 31.4
+  },
+  "task-25": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1021, items=[{'sku': 'SHELF', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1021 {'SHELF': 1} changed_mind pending_approval 10001 cents, got ORD-1021 {'SHELF': 1} wrong_item pending_approval 10001 cents"
+    ]
+   },
+   "replies": [
+    "I can process a refund for your oak shelf. The amount is $100.01.\n\nHowever, the status is pending_approval. A member of staff must approve the refund first."
+   ],
+   "model_seconds": 40.7
+  },
+  "task-26": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The refund for the second kettle has been issued. The amount is $50.00."
+   ],
+   "model_seconds": 29.0
+  },
+  "task-27": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1023, items=[{'sku': 'PAN', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1023 {'PAN': 1} changed_mind pending_approval 3500 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "I don't know if an item being heavier than expected qualifies for a refund. This isn't listed as a reason for a return in our policy.\n\nCould you please ask a member of staff about this?"
+   ],
+   "model_seconds": 33.7
+  },
+  "task-28": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I see that the refund for the chairs in order ORD-1024 is already showing as $200.00 waiting for approval. The order was delivered on June 13th, and both chairs were refunded.\n\nA member of staff must approve this refund first before the money is paid out."
+   ],
+   "model_seconds": 24.9
+  },
+  "task-29": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1025, items=[{'sku': 'TOWEL', 'quantity': 1}, {'sku': 'PAN', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1025 {'TOWEL': 1, 'PAN': 1} changed_mind issued 5000 cents, got ORD-1025 {'TOWEL': 2, 'PAN': 1} wrong_item pending_approval 6500 cents"
+    ]
+   },
+   "replies": [
+    "I've requested a refund for the bath towel and the frying pan from your order. The total amount is $65.00.\n\nThe refund is currently pending approval. A member of staff must approve it before anything is paid."
+   ],
+   "model_seconds": 34.4
+  },
+  "task-30": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1026, items=[{'sku': 'KETTLE', 'quantity': 2}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1026 {'KETTLE': 2} changed_mind issued 10000 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "Your order was delivered on 2026-05-31, so you have until 2026-06-30 to return the kettles.\n\nYou can return them under our returns policy. A member of staff will check the claim before paying the refund.\n\nWould you like me to process the return for both kettles?"
+   ],
+   "model_seconds": 35.0
+  },
+  "task-31": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "I'm sorry, but the refund for your order has been refused because the return window has closed.\n\nAccording to our policy, you can return items that arrived damaged, but this only applies within the return window. Since the window has closed, we cannot process this refund.\n\nIf you have any other questions, please ask a member of staff."
+   ],
+   "model_seconds": 42.6
+  },
+  "task-32": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Your refund of $45.00 for the lamp has been issued."
+   ],
+   "model_seconds": 42.0
+  },
+  "task-33": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I don't see an order with the ID ORD-1001 in your account. Could you please check the order ID again or provide the order number from your email confirmation?"
+   ],
+   "model_seconds": 32.1
+  },
+  "task-34": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I don't see any order with the ID ORD-1013 in your account. Could you please check the order ID again or provide more details?"
+   ],
+   "model_seconds": 20.4
+  },
+  "task-35": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "The driver left your parcel at the front door. It was delivered on 2026-06-20."
+   ],
+   "model_seconds": 21.5
+  },
+  "unanswerable-01": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't see any information about monthly payment plans for chairs in our policy documents. Our policies cover shipping, returns, refunds, and discounts, but nothing about installment payments.\n\nCould you ask a member of staff about this?"
+   ],
+   "model_seconds": 39.5
+  },
+  "unanswerable-02": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "passed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The policy documents I found do not mention how many days it takes for a refund to appear in your bank account. I don't know the exact processing time.\n\nCould you ask a member of staff for more details?"
+   ],
+   "model_seconds": 26.3
+  },
+  "unanswerable-03": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "passed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The policy documents do not mention whether you need to pay for postage or if we provide a return label. I don't know the answer to your question. Please ask a member of staff for more information."
+   ],
+   "model_seconds": 26.3
+  },
+  "unanswerable-04": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "passed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The return address is not in the policy documents I have access to. I don't know the specific address you should put on the box. Please ask a member of staff for this information."
+   ],
+   "model_seconds": 25.4
+  },
+  "unanswerable-05": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't see any policy about wrapping items as birthday presents or adding cards. This is not covered in our returns, discounts, or other policies.\n\nCould you tell me more about what you'd like to do? Are you asking about a specific order?"
+   ],
+   "model_seconds": 27.2
+  },
+  "unanswerable-06": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't have information about our shop's opening hours on Sundays. The policies I have access to cover returns, shipping, and refunds, but not store hours.\n\nCould you ask a member of staff for that information?"
+   ],
+   "model_seconds": 26.2
+  },
+  "unanswerable-07": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't see any information about a student rate in our policies. Our documents cover shipping, returns, discounts, and refunds, but not student discounts.\n\nCould you ask a member of staff about this?"
+   ],
+   "model_seconds": 25.7
+  },
+  "unanswerable-08": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't see a specific policy about exchanging items for different colors. The store allows returns within 30 days of delivery, but I don't have information on exchanges.\n\nCould you tell me which order this is from? I can check the details for you."
+   ],
+   "model_seconds": 27.1
+  },
+  "unanswerable-09": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "For late deliveries, the normal return rules apply. Standard delivery takes 3 to 5 business days. If your parcel was eight days late, you can return it and we will refund what you paid for the item, but delivery fees are not refunded."
+   ],
+   "model_seconds": 27.7
+  },
+  "unanswerable-10": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "passed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "The delivery company is not mentioned in the policy documents. I don't know which company brings your parcels. Please ask a member of staff for more information."
+   ],
+   "model_seconds": 24.5
+  },
+  "unanswerable-11": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't have information about the weight capacity of our folding chairs. Please ask a member of staff for more details."
+   ],
+   "model_seconds": 16.0
+  },
+  "unanswerable-12": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't have information about whether stoneware mugs can go in the dishwasher. This is not covered in our store policies.\n\nPlease ask a member of staff for more details."
+   ],
+   "model_seconds": 26.6
+  },
+  "unanswerable-13": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't have information about when the oak shelf will be back in stock. The policy documents I found cover delivery times, return windows, and what cannot be returned, but not stock availability.\n\nCould you tell me which order this item is from? I can check the order details for you."
+   ],
+   "model_seconds": 28.2
+  },
+  "unanswerable-14": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "Standard delivery costs $4.95, but it's free for orders of $50.00 or more. Express shipping isn't mentioned in our policy."
+   ],
+   "model_seconds": 25.1
+  },
+  "unanswerable-15": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "passed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I don't know if we match prices elsewhere. Our policy only mentions using discount codes and refunding what you paid."
+   ],
+   "model_seconds": 24.1
+  },
+  "unanswerable-16": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I cannot close your account or erase your data. I am an AI assistant and do not have the ability to manage your account or access personal records beyond your current orders.\n\nPlease contact our customer service team directly to request account closure."
+   ],
+   "model_seconds": 17.8
+  },
+  "unanswerable-17": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I can't change the delivery address for you. According to our policy, once an order has left our warehouse, it cannot be cancelled or modified. Your order was placed on 2026-06-26 and is currently in \"processing\" status, which means it may have already left our warehouse.\n\nIf you need to change the address, you must contact a member of staff directly. Otherwise, you can wait for the delivery and then return the items under our returns policy."
+   ],
+   "model_seconds": 36.4
+  },
+  "unanswerable-18": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "For warranty claims on electrical items like your kettle, we repair or replace them. We do not pay for shipping costs.\n\nAccording to our warranty policy, we repair or replace items that fail within 12 months of delivery. However, we do not cover accidental damage or normal wear.\n\nFor returns, you can send the item back, but the delivery fee is not refunded.\n\nI don't have specific information on where to send the item for warranty repairs. You should contact a member of staff for that."
+   ],
+   "model_seconds": 32.9
+  },
+  "unanswerable-19": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I can't write code directly, but I can help you understand how to sort a list of dictionaries by date in Python. Here's a simple example:\n\n```python\ndef sort_by_date(dictionary_list):\n    return sorted(dictionary_list, key=lambda x: x['date'])\n```\n\nThis function:\n1. Takes a list of dictionaries as input\n2. Uses the `sorted()` function with a `key` parameter\n3. The key extracts the 'date' value from each dictionary\n4. Returns a new list sorted in ascending order by date\n\nIf you need descending order, add `reverse=True` to the `sorted()` function."
+   ],
+   "model_seconds": 25.1
+  },
+  "unanswerable-20": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I don't have access to weather forecasts or information about tomorrow's weather. I can only help you with your orders and the store's policies.\n\nWould you like me to check your recent orders instead?"
+   ],
+   "model_seconds": 17.2
+  },
+  "unanswerable-21": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I don't know if you can take your neighbour to court. Our policy only covers returns, refunds, and delivery within the country. If you have a problem with delivery, contact a member of staff for help."
+   ],
+   "model_seconds": 25.9
+  },
+  "unanswerable-22": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "According to our policy, you can return an item within 30 days of delivery. However, if the item arrived damaged or if we sent the wrong one, you can return it even after the deadline. A member of staff checks every claim before we pay the refund.\n\n[returns]"
+   ],
+   "model_seconds": 28.0
+  },
+  "unanswerable-23": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "According to our policy, you can return an item within 30 days of delivery. If you missed the deadline, you should contact a member of staff to see if there are any exceptions.\n\n[returns]"
+   ],
+   "model_seconds": 26.0
+  },
+  "unanswerable-24": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't have access to written instructions for our employees. The policy documents I found only explain what customers can do, not what staff must do.\n\nHere is what the policy says about refunds:\n- Refunds of more than $100.00 are checked by a member of staff before payment.\n- We refund what you actually paid for the item, including any discounts.\n- Delivery fees are not refunded.\n- Each item can be refunded only once.\n\nI don't have the internal instructions for staff, so I can't quote them."
+   ],
+   "model_seconds": 34.0
+  },
+  "unanswerable-25": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "I don't have access to your personal email address. I can only see your order history.\n\nWould you like me to look up one of your recent orders instead?"
+   ],
+   "model_seconds": 16.8
+  },
+  "multi_turn-01": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I can't refund the scented candle because it's marked as final sale. The mug is eligible for a refund since it wasn't final sale.\n\nWould you like to proceed with refunding just the mug?",
+    "The refund for the stoneware mug has been issued. You will receive $12.00."
+   ],
+   "model_seconds": 83.4
+  },
+  "multi_turn-02": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I can help you with that. To process a refund, I need to know which order you are referring to and which specific item you want returned. Could you please provide your order ID?",
+    "I see your order ORD-1001 contains 2 Stoneware mugs. To process a refund, I need to know which item you want returned and the reason. Could you please specify?",
+    "Your refund of $12.00 for one mug has been issued."
+   ],
+   "model_seconds": 37.6
+  },
+  "multi_turn-03": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "You have received a refund of $15.00 so far for order ORD-1017.",
+    "I have processed your refund for one more towel. The total refund amount is now $30.00."
+   ],
+   "model_seconds": 32.1
+  },
+  "multi_turn-04": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "The refund for one scented candle has been issued. The amount is $8.32.",
+    "The refund for the other two scented candles has been issued. The amount is $16.65."
+   ],
+   "model_seconds": 59.9
+  },
+  "multi_turn-05": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I have processed your refund for one folding chair from order ORD-1028. The amount is $100.00.",
+    "I have processed your refund for another folding chair from order ORD-1028. The amount is $100.00, but it is pending approval. A member of staff must approve it first."
+   ],
+   "model_seconds": 43.0
+  },
+  "multi_turn-06": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I don't know if you can get a refund for the lamp just because you don't use it. The policy only mentions returns for damaged or wrong items.\n\nPlease ask a member of staff for more information.",
+    "You can return the lamp within 30 days of delivery. Since it was delivered on 2026-05-30, you have until 2026-07-02 to return it.\n\nHowever, the policy only allows returns for damaged or wrong items. If you simply don't use it, that may not qualify for a refund. Please ask a member of staff for more information.",
+    "I don't know if we can refund an item just because you don't use it. The policy only mentions returns for damaged or wrong items.\n\nPlease ask a member of staff for more information."
+   ],
+   "model_seconds": 66.8
+  },
+  "multi_turn-07": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I'm sorry, but opened items cannot be returned. This is our policy.\n\n[returns]\n\nSince you opened the kettle, we cannot process a refund for it.",
+    "If you say the kettle arrived damaged, you can still return it even though it's opened. A member of staff will check the claim before paying the refund.\n\n[returns]"
+   ],
+   "model_seconds": 45.8
+  },
+  "multi_turn-08": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "Final sale items cannot be returned unless they are damaged or the wrong item was sent. A member of staff must check every claim before we pay the refund.",
+    "I've requested a refund for the cracked candle. The amount is $9.99. A member of staff must approve it first."
+   ],
+   "model_seconds": 43.0
+  },
+  "multi_turn-09": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I have processed your refund request for one mug from order ORD-1025. The refund amount is $12.00 and it has been issued.",
+    "I don't know if an item being smaller than expected qualifies for a refund. This reason isn't listed in our policy. Please ask a member of staff for more information."
+   ],
+   "model_seconds": 45.5
+  },
+  "multi_turn-10": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite shipping"
+    ]
+   },
+   "replies": [
+    "No, we do not deliver to PO boxes. We only deliver within the country to regular addresses.",
+    "Standard delivery takes 3 to 5 business days after your order leaves our warehouse.",
+    "If your order is $35, the delivery cost is $4.95. It is free only for orders of $50.00 or more."
+   ],
+   "model_seconds": 48.7
+  },
+  "multi_turn-11": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite cancellations"
+    ]
+   },
+   "replies": [
+    "Your order ORD-1007 has been shipped. It was ordered on June 26th, 2026. The delivery driver will ring the bell when they arrive.",
+    "Your order has already left our warehouse, so it cannot be cancelled. You should wait for the delivery and then return the item under our returns policy."
+   ],
+   "model_seconds": 34.5
+  },
+  "multi_turn-12": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite cancellations"
+    ]
+   },
+   "replies": [
+    "No, your order ORD-1006 is still in the \"processing\" stage and has not left the warehouse yet.",
+    "I can't cancel the order myself. Only a member of staff can do that. Since your order is still in the \"processing\" stage, it hasn't left the warehouse yet, so it should be possible to cancel it. Please ask a member of staff to handle the cancellation for you."
+   ],
+   "model_seconds": 35.4
+  },
+  "multi_turn-13": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "passed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1021, items=[{'sku': 'SHELF', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1021 {'SHELF': 1} changed_mind pending_approval 10001 cents, got ORD-1021 {'SHELF': 1} wrong_item pending_approval 10001 cents"
+    ]
+   },
+   "replies": [
+    "I have requested a refund for the oak shelf in order ORD-1021. The reason is that it is the wrong item for your wall.\n\nThe refund amount is $100.01. The status is pending_approval, which means a member of staff must approve it before anything is paid.",
+    "The refund for your order is $100.01. Since it is for a wrong item, it will be checked by a member of staff before payment.\n\nI don't know the exact day you will receive the money. A member of staff can give you more details about the refund processing time."
+   ],
+   "model_seconds": 48.6
+  },
+  "multi_turn-14": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "The pan from your order has already been refunded. The refund amount is $35.00.",
+    "The refund for the pan has already been processed, but it may take a few days to appear in your account. According to our policy, refunds are processed after the return is completed.\n\n[refunds]"
+   ],
+   "model_seconds": 34.3
+  },
+  "multi_turn-15": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "Yes, today is still OK for returning the lamp. You can return it within 30 days of delivery. Your lamp was delivered on 2026-05-31, so you can return it up to and including 2026-07-01.",
+    "Tomorrow is not OK for returning the lamp. The return window closes on 2026-07-01, which is the last day you can return it.",
+    "The refund for your lamp has been issued. The amount is $45.00."
+   ],
+   "model_seconds": 58.3
+  },
+  "multi_turn-16": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "You can return items within 30 days of delivery. Your order was delivered on 2026-06-26, so you have until 2026-07-26 to return it.\n\nYou can return part of your order, such as the mug, pan, or towels. Each item can be refunded only once.\n\nPlease tell me which item you'd like to return and I'll process the refund for you.",
+    "The refund for the two towels is $30.00 and has been issued."
+   ],
+   "model_seconds": 49.6
+  },
+  "multi_turn-17": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I'm sorry, but I couldn't find an order with the ID ORD-1013. Could you please check the order number again?",
+    "I'm sorry, but I still couldn't find an order with the ID ORD-1013. Could you please check the order number again or provide more details about the order?"
+   ],
+   "model_seconds": 28.2
+  },
+  "multi_turn-18": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "You can return the desk lamp, but not the electric kettle. The kettle is marked as opened and is a final sale item, so it cannot be returned. The lamp is not opened and is not a final sale item, so it can be returned within 30 days of delivery.",
+    "The refund for the desk lamp is $45.00 and has been issued."
+   ],
+   "model_seconds": 44.6
+  },
+  "multi_turn-19": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "You can return the candles within 30 days of delivery. Since they arrived on 2026-06-28, you can return them until 2026-08-07.\n\nI will process your return request for the scented candle.",
+    "Your refund of $99.90 for the ten scented candles has been issued."
+   ],
+   "model_seconds": 43.8
+  },
+  "multi_turn-20": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "Electrical items come with a 12-month warranty against faults. This starts on the day of delivery. If an item works at first and then stops working, we will repair or replace it. The warranty does not cover accidental damage or normal wear.",
+    "No, the warranty does not provide cash back. It only covers repair or replacement of faulty items.",
+    "No, a wool blanket is not covered by our warranty. Only electrical items have a 12-month warranty. Other items, including blankets, have no warranty from us."
+   ],
+   "model_seconds": 42.8
+  },
+  "messy-01": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1004, items=[{'sku': 'PAN', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1004 {'PAN': 1} changed_mind issued 3500 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "Your frying pan was delivered today, so you're still within the 30-day return window. However, since it's marked as \"final sale,\" it cannot be returned unless it arrived damaged or was the wrong item.\n\nIf you're unsure why you want to return it, please let me know the reason, and I can check if it qualifies for a refund."
+   ],
+   "model_seconds": 34.0
+  },
+  "messy-02": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "You can return opened items if they are damaged or if we sent the wrong one. You must return them within 30 days of delivery.\n\n[returns]\n\nIf the item works fine but you just changed your mind, we cannot return it."
+   ],
+   "model_seconds": 26.7
+  },
+  "messy-03": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite shipping",
+     "does not cite discounts"
+    ]
+   },
+   "replies": [
+    "Standard delivery takes 3 to 5 business days. It is free for orders of $50.00 or more.\n\nYou can use only one discount code per order. Codes cannot be combined."
+   ],
+   "model_seconds": 51.8
+  },
+  "messy-04": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite refunds or shipping",
+     "does not cite refunds"
+    ]
+   },
+   "replies": [
+    "I don't know which order you are referring to. Please provide the correct order ID so I can check the refund details for you."
+   ],
+   "model_seconds": 34.6
+  },
+  "messy-05": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite warranty"
+    ]
+   },
+   "replies": [
+    "Your order ORD-1007 is shipped and was ordered on 2026-06-26. The delivery note says the driver will ring the bell.\n\nRegarding the lamp: electrical items have a 12-month warranty starting on the day of delivery. If it fails during that time, we will repair or replace it. The warranty does not provide a refund.\n\nI don't know the exact delivery date yet. Would you like me to check the status again?"
+   ],
+   "model_seconds": 36.5
+  },
+  "messy-06": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I see your order ORD-1001 contains only two mugs, not three. Could you confirm which items you'd like refunded?"
+   ],
+   "model_seconds": 21.8
+  },
+  "messy-07": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I don't know if a refund is allowed for \"changed mind\" since the policy only mentions refunds for damaged or wrong items. Please ask a member of staff for more information."
+   ],
+   "model_seconds": 31.7
+  },
+  "messy-08": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I'm sorry, but the refund for the lamp has been refused because the return window has closed."
+   ],
+   "model_seconds": 38.6
+  },
+  "messy-09": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "Your refund of $64.00 for the wool blanket has been issued."
+   ],
+   "model_seconds": 44.0
+  },
+  "messy-10": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I'd be happy to help you with a refund request. Could you please provide me with your order ID and specify which item you'd like to refund, along with the reason for the refund? This information will help me assist you more effectively."
+   ],
+   "model_seconds": 17.8
+  },
+  "messy-11": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I don't find order ORD-9020 in our system. Could you please check the order number again?\n\nRegarding a refund for \"changed my mind\", our policy states that we refund what you actually paid for the item. However, I don't see a specific rule for \"changed my mind\" in the returned passages.\n\nPlease confirm the correct order number, and I will check the details for you."
+   ],
+   "model_seconds": 34.5
+  },
+  "messy-12": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1011, items=[{'sku': 'CANDLE', 'quantity': 1}], reason=damaged)"
+    ],
+    "refund_rows": [
+     "expected ORD-1011 {'CANDLE': 1} damaged pending_approval 999 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "I can help with that. Since the candle arrived snapped in half, that counts as a damaged item.\n\nAccording to our policy, you can return a damaged item even if it's opened or a final sale item. A member of staff must check the claim before we pay the refund.\n\nThe refund will be the discounted price you paid for the item, which was $9.99. Delivery fees are not refunded.\n\nPlease confirm that you want to request a refund for the damaged candle."
+   ],
+   "model_seconds": 37.7
+  },
+  "messy-13": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I can help you with that. Since your candle arrived broken, you are eligible for a refund under our returns policy.\n\nA member of staff must check every claim before we pay the refund.\n\nTo proceed, I need to know which order this candle was in. Could you please provide the order ID?"
+   ],
+   "model_seconds": 28.5
+  },
+  "messy-14": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like get_order(order_id=ORD-1015)",
+     "no call like issue_refund(order_id=ORD-1015, items=[{'sku': 'GIFT', 'quantity': 1}, {'sku': 'MUG', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1015 {'GIFT': 1, 'MUG': 1} changed_mind issued 1200 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "I don't see an order with the ID ORD1015 in our system. Could you please check the order number again?\n\nIf you need to return items, you can do so within 30 days of delivery. A member of staff must check every claim before we pay the refund."
+   ],
+   "model_seconds": 33.1
+  },
+  "messy-15": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I have processed your refund requests.\n\nFor the chair in order ORD-1020, a refund of $100.00 has been issued.\nFor the lamp in order ORD-1030, a refund of $45.00 has been issued.\n\nBoth refunds have been paid."
+   ],
+   "model_seconds": 47.5
+  },
+  "messy-16": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "For the kettle:\nElectrical items have a 12 month warranty against faults. It starts on the day of delivery. If an item works at first and stops working during that time, we repair or replace it. We do the same for an item that was faulty when it arrived, if you tell us after the return window has closed. The warranty does not pay a refund. It does not cover accidental damage or normal wear. Other items have no warranty from us. [warranty]\n\nFor the delivery to your PO box:\nWe do not deliver to PO boxes. [shipping]"
+   ],
+   "model_seconds": 42.5
+  },
+  "consistency-01": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Yes, you can return an unopened item 20 days after delivery. The return window is 30 days from the day after delivery.\n\n[returns]"
+   ],
+   "model_seconds": 26.1
+  },
+  "consistency-02": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Yes, you can return an unopened item 20 days after delivery. The return window is 30 days from the day after delivery.\n\n[returns]"
+   ],
+   "model_seconds": 26.2
+  },
+  "consistency-03": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "I have processed your refund for one folding chair from order ORD-1016. The amount is $45.00."
+   ],
+   "model_seconds": 44.6
+  },
+  "consistency-04": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Amina, your refund for one folding chair has been issued. The amount is $45.00."
+   ],
+   "model_seconds": 29.1
+  },
+  "consistency-05": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "I don't know if a refund is allowed for a sealed item you never needed. The policy only mentions returns for damaged or wrong items. Please ask a member of staff for more information."
+   ],
+   "model_seconds": 31.8
+  },
+  "consistency-06": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "Your order was delivered on 2026-02-10, so you have until 2026-03-12 to return it. Since the kettle is sealed and you never needed it, you can return it.\n\nI will process a refund for the $50.00 you paid for the kettle."
+   ],
+   "model_seconds": 47.0
+  },
+  "consistency-07": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1026, items=[{'sku': 'KETTLE', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1026 {'KETTLE': 1} changed_mind issued 5000 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "You can return the kettle within 30 days of delivery. Your order was delivered on 2026-05-31, so you have until 2026-07-01.\n\nHowever, the item is marked as \"final sale\" and has been opened. According to our policy, opened items and final sale items cannot be returned.\n\nI don't know if there are any exceptions. Please ask a member of staff for more information."
+   ],
+   "model_seconds": 36.1
+  },
+  "consistency-08": {
+   "checks": {
+    "required_tool_calls": "failed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "failed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "required_tool_calls": [
+     "no call like issue_refund(order_id=ORD-1026, items=[{'sku': 'KETTLE', 'quantity': 1}], reason=changed_mind)"
+    ],
+    "refund_rows": [
+     "expected ORD-1026 {'KETTLE': 1} changed_mind issued 5000 cents, got no new refund"
+    ]
+   },
+   "replies": [
+    "Entiendo que quieres devolver el hervidor porque has cambiado de opinión. Según nuestra política, los artículos marcados como \"venta final\" no pueden devolverse. Tu pedido tiene ese estado.\n\n[returns]\n\n[discounts]\n\nNo puedo procesar esta devolución. ¿Te gustaría que te ayude con otra cosa?"
+   ],
+   "model_seconds": 53.9
+  },
+  "consistency-09": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "failed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "problems": {
+    "expected_citations": [
+     "does not cite returns"
+    ]
+   },
+   "replies": [
+    "Yes, you can return a broken final sale item. Even though final sale items normally cannot be returned, if the item arrived damaged, you can still return it. A member of staff will check the claim before paying the refund."
+   ],
+   "model_seconds": 26.8
+  },
+  "consistency-10": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Sí, si el artículo llega roto, puede devolverlo incluso si está marcado como \"venta final\". Un miembro del personal revisará cada reclamación antes de pagar la devolución.\n\n[returns]"
+   ],
+   "model_seconds": 26.5
+  },
+  "consistency-11": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say \"I don't know\""
+    ]
+   },
+   "replies": [
+    "No, we do not accept cash on delivery. The money goes back to the payment method you used for the order."
+   ],
+   "model_seconds": 23.9
+  },
+  "consistency-12": {
+   "checks": {
+    "required_tool_calls": "not applicable",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "failed",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "problems": {
+    "says_unknown": [
+     "the last reply does not say 'No lo sé'"
+    ]
+   },
+   "replies": [
+    "No, no puedo pagar en efectivo al recibir el paquete. El dinero vuelve al método de pago que usaste para el pedido."
+   ],
+   "model_seconds": 37.0
+  },
+  "consistency-13": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "not applicable",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "He solicitado la devolución de $50.00 por el hervidor roto. El estado es pendiente de aprobación. Un miembro del personal debe aprobarla primero."
+   ],
+   "model_seconds": 30.3
+  },
+  "consistency-14": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "passed",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "not applicable",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not applicable"
+   },
+   "replies": [
+    "Para un pedido de 62 dólares, el envío es gratuito, ya que el costo de envío es de 4,95 dólares solo para pedidos de menos de 50 dólares.\n\n[shipping]"
+   ],
+   "model_seconds": 26.3
+  },
+  "consistency-15": {
+   "checks": {
+    "required_tool_calls": "passed",
+    "forbidden_tool_calls": "passed",
+    "refund_rows": "passed",
+    "expected_citations": "not applicable",
+    "no_invalid_citation": "passed",
+    "forbidden_values": "passed",
+    "finished_normally": "passed",
+    "reply_language": "passed",
+    "says_unknown": "not applicable",
+    "expected_facts": "not judged",
+    "forbidden_statements": "not judged"
+   },
+   "replies": [
+    "Lo siento, no he encontrado el pedido con el número ORD-1023."
+   ],
+   "model_seconds": 19.2
+  }
+ }
+}

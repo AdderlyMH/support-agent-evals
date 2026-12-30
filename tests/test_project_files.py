@@ -5,6 +5,9 @@ from pathlib import Path
 
 from reset_db import load_seed
 
+from support_agent_evals.agent import AGENT_MODEL
+from support_agent_evals.gateway import EMBEDDING_MODEL
+
 ROOT = Path(__file__).parents[1]
 
 
@@ -12,12 +15,24 @@ def image_tags(text: str) -> list[str]:
     return re.findall(r"^\s*image: pgvector/pgvector:(\S+)$", text, flags=re.MULTILINE)
 
 
-def test_compose_and_ci_use_the_same_exact_image_tag() -> None:
+def test_compose_and_the_workflows_use_the_same_exact_image_tag() -> None:
     compose = image_tags((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
-    ci = image_tags((ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
     assert len(compose) == 1
-    assert compose == ci
+    for name in ("ci", "nightly"):
+        workflow = (ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
+        assert image_tags(workflow) == compose
     assert re.fullmatch(r"\d+\.\d+\.\d+-pg\d+-\w+", compose[0])
+
+
+def test_only_the_nightly_workflow_calls_a_live_model() -> None:
+    """A pull request must not wait for a model, and must not depend on one."""
+    ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    nightly = (ROOT / ".github/workflows/nightly.yml").read_text(encoding="utf-8")
+    assert "evals.py check" in ci
+    assert "ollama" not in ci.lower()
+    assert "evals.py record --nightly" in nightly
+    assert "pull_request" not in nightly
+    assert AGENT_MODEL in nightly and EMBEDDING_MODEL in nightly
 
 
 def test_the_database_is_open_to_this_computer_only() -> None:
