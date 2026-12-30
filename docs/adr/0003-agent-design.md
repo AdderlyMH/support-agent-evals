@@ -75,3 +75,5 @@ Found by `scripts/sample_tasks.py` on 2026-12-29 and left unfixed until Phase 3 
 
 - The agent sometimes answers a policy question without citing a document (run 2: 30-day return
   window, correct answer, no citation).
+- After the reply-language change (one run, 2026-12-29), the agent cited no document for the return
+  window and said "I don't see any information" instead of "I don't know". Phase 3 measures both.
