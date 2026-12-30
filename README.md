@@ -6,8 +6,8 @@ the evaluation system is the main part and the agent is the thing being tested.
 
 ## Status
 
-**Phase 2: the golden dataset.** There are 154 test cases, drafted by an AI and waiting for review by
-a person. Nothing runs them against the agent yet, so nothing here says how good the agent is.
+**Phase 3: code checks.** The 154 golden cases run through the agent and are graded by code. Code
+cannot tell whether a reply is true, so passing these checks does not mean that an answer is right.
 
 | Part | Status |
 |---|---|
@@ -18,8 +18,9 @@ a person. Nothing runs them against the agent yet, so nothing here says how good
 | Order and refund tools | Built |
 | Support agent: answers from policy documents (RAG), uses the tools | Built, not evaluated yet |
 | Planted faults | 9 of 9 built. For the three prompt faults, only the prompt change is tested |
-| Golden dataset: 154 cases, 30 of them held out ([coverage](docs/golden-coverage.md)) | Drafted, review pending |
-| Code checks on agent runs | Planned |
+| Golden dataset: 154 cases, 30 of them held out ([coverage](docs/golden-coverage.md)) | Reviewed by one person |
+| Code checks on agent runs, replayed on every pull request | Built |
+| Nightly live run of 10 cases | Written, never run yet |
 | Component metrics for retrieval and tool use | Planned |
 | LLM judge, calibrated against human labels | Planned |
 | Release gate and report | Planned |
@@ -84,6 +85,32 @@ uv run python scripts/review_cases.py
 
 [How cases are written and reviewed](docs/golden-dataset.md) explains the fields.
 
+## Run the evaluation
+
+This needs the database. It deletes and reloads the store data, so do not run it together with the
+tests. Only `record` needs Ollama.
+
+```shell
+uv run python scripts/evals.py record     # live, all cases and the fault cases, 2 to 3 hours
+uv run python scripts/evals.py baseline   # replays them, writes the baseline and the report
+uv run python scripts/evals.py check      # what every pull request runs
+```
+
+- **`record`** saves each reply at once in `data/recordings/`. Stop it at any time and run the same
+  command to continue. It calls the model only for what is missing. To record a case again, delete
+  its file.
+- **`baseline`** writes `results/baseline.json` and `docs/baseline.md`. It refuses if a recording is
+  missing. Run it only when you have decided that the new results are the ones to compare with.
+- **`check`** fails if a check that passed in the baseline does not pass now, or if a recording is
+  missing. Known failures are listed and do not block.
+- Run fewer cases with `--case task-01`, `--group task` or `--split development`. The first two can
+  be repeated.
+- The full trace of each case is in `results/local/evals/`.
+
+After a change of the prompt, the tools or a policy, the old recordings no longer fit. Run `record`
+again, look at what changed, and then run `baseline`. [ADR 0004](docs/adr/0004-recorded-evals.md)
+explains why.
+
 ## Run the model benchmark
 
 Nothing here needs an AI assistant. The script measures, scores and writes the table by itself.
@@ -128,6 +155,7 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 - [ADR 0001: model choice](docs/adr/0001-model-choice.md)
 - [ADR 0002: store and tools](docs/adr/0002-store-and-tools.md)
 - [ADR 0003: agent design](docs/adr/0003-agent-design.md)
+- [ADR 0004: recorded evaluation runs](docs/adr/0004-recorded-evals.md)
 
 ## Licence
 
