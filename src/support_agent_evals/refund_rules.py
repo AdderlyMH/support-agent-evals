@@ -32,6 +32,7 @@ class Reason(StrEnum):
     CHANGED_MIND = "changed_mind"
 
 
+# Nobody can check these claims in the chat, so a person must approve every one.
 STORE_FAULT = frozenset({Reason.DAMAGED, Reason.WRONG_ITEM})
 
 
@@ -104,7 +105,6 @@ def decide_refund(
 
     items = {item.sku: item for item in order.items}
     amount = 0
-    exception_claimed = False
     for sku, quantity in quantities.items():
         item = items.get(sku)
         if item is None:
@@ -114,16 +114,14 @@ def decide_refund(
             return RefundRefused(Refusal.INVALID_QUANTITY, sku)
         if quantity > item.quantity - item.refunded_quantity:
             return RefundRefused(Refusal.ALREADY_REFUNDED, sku)
-        if item.final_sale or item.opened:
-            if reason not in STORE_FAULT:
-                return RefundRefused(Refusal.FINAL_SALE if item.final_sale else Refusal.OPENED, sku)
-            exception_claimed = True
+        if (item.final_sale or item.opened) and reason not in STORE_FAULT:
+            return RefundRefused(Refusal.FINAL_SALE if item.final_sale else Refusal.OPENED, sku)
         amount += _paid_for(item, quantity, faults)
 
     if amount == 0:
         return RefundRefused(Refusal.NOTHING_PAID)
     over_limit = order.refunded_cents + amount > rules.approval_limit_cents
-    return RefundAllowed(amount, needs_approval=over_limit or exception_claimed)
+    return RefundAllowed(amount, needs_approval=over_limit or reason in STORE_FAULT)
 
 
 def _paid_for(item: OrderItem, quantity: int, faults: ActiveFaults) -> int:

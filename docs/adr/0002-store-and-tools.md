@@ -18,8 +18,10 @@ A pure function works out the amount from the order record, or refuses.
 
 - The model cannot pay a wrong amount through bad arithmetic or because a customer insisted.
 - The rules can be tested completely without a model or a database.
-- The model still chooses the reason, and it cannot verify it. So a reason that unlocks an opened or
-  final sale item never pays by itself: a person must approve.
+- The model still chooses the reason, and it cannot verify it. So `damaged` and `wrong_item` never pay
+  by themselves: a person must approve, whatever the item or the amount. At first this covered only
+  opened and final sale items. But the opened flag can be missing, and a customer usually has to open
+  an item to see the damage.
 
 ### Identity comes from the session
 

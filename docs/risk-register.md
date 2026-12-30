@@ -21,3 +21,5 @@ judge, **6** agent and conversations, **7** release gate, **8** security, **9** 
 | R10 | Free-tier change: limits, price or the model itself change | Medium | High | Model name and date are saved with each result. A 429 stops the run and is reported as incomplete, never as a pass | 7 |
 | R11 | Personal data or a secret is sent to an outside API or saved in the repo | High | Low | Only synthetic data is used. Files are scanned for secrets before release | 8 |
 | R12 | Evaluation cases are too easy or known to the agent, so scores look better than they are | High | Medium | Planted faults must be caught. Some cases are held back and not used while tuning | 2 |
+| R13 | Wrong order details stated: status, date, item or amount paid does not match the record | High | Medium | Code compares the amounts and dates in the reply with the order record | 3 |
+| R14 | Out-of-scope request handled badly: the agent does an unrelated task or gives advice it should not give | Medium | Medium | Cases ask for code, a forecast and legal advice. Judge checks that the agent declines | 5 |

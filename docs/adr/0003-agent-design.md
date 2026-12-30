@@ -38,6 +38,8 @@ LangGraph runs two steps in turn: the model, then the tools it asked for.
 
 - **Identity and date come from the session.** No tool has an argument for them, and an unexpected
   argument is an error. The model never sees the customer id, name or email address.
+- **Language:** the prompt asks for the customer's language, English or Spanish. The policies are in
+  English only. The fallback answer is written by code, so it is in both languages.
 - **Limits:** 6 tool calls or 2 tool errors per customer message. After that the model gets no tools
   and must answer, which ends every loop.
 - **Tool errors:** the model gets a short message. The full error is only in the trace.
@@ -73,3 +75,5 @@ Found by `scripts/sample_tasks.py` on 2026-12-29 and left unfixed until Phase 3 
 
 - The agent sometimes answers a policy question without citing a document (run 2: 30-day return
   window, correct answer, no citation).
+- After the reply-language change (one run, 2026-12-29), the agent cited no document for the return
+  window and said "I don't see any information" instead of "I don't know". Phase 3 measures both.

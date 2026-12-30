@@ -21,8 +21,13 @@ delivered, and the last day counts. An item delivered on 1 June can be returned 
 ## Damaged or wrong items
 
 If the item arrived damaged, or we sent the wrong one, you can return it even if it is opened or
-final sale. If it is opened or final sale, a member of staff checks the claim before we pay the
-refund. The same return window applies. After it closes, see our warranty policy.
+final sale. A member of staff checks every claim before we pay the refund.
+
+An item that does not work the first time you use it counts as damaged. If it works at first and
+fails later, see our warranty policy.
+
+The same return window applies. After it closes, see our warranty policy. If the item has no
+warranty, contact a member of staff.
 
 ## Late deliveries
 

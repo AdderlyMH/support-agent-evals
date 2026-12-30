@@ -9,7 +9,8 @@ audience: customer
 
 # Cancellations
 
-You can cancel an order until it leaves our warehouse. We then release the payment, so there is
+You can cancel an order until it leaves our warehouse. To cancel, contact a member of staff. The
+support assistant cannot cancel an order. After a cancellation we release the payment, so there is
 nothing to refund.
 
 An order that has already left cannot be cancelled. Wait for the delivery, then return the items

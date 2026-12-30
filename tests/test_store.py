@@ -112,10 +112,18 @@ def test_another_customers_order_looks_like_a_missing_one(conn: Connection) -> N
     assert saved_refunds(conn, "ORD-1001") == []
 
 
-def test_a_damaged_final_sale_item_waits_for_approval(conn: Connection) -> None:
-    result = refund(conn, "ORD-1009", {"CANDLE": 1}, Reason.DAMAGED)
+@pytest.mark.parametrize(
+    ("order_id", "sku", "amount"),
+    [("ORD-1009", "CANDLE", 999), ("ORD-1001", "MUG", 1200)],
+    ids=["final sale", "plain"],
+)
+@pytest.mark.parametrize("reason", [Reason.DAMAGED, Reason.WRONG_ITEM])
+def test_a_damaged_or_wrong_item_waits_for_approval(
+    conn: Connection, order_id: str, sku: str, amount: int, reason: Reason
+) -> None:
+    result = refund(conn, order_id, {sku: 1}, reason)
     assert isinstance(result, RefundRecorded)
-    assert (result.status, result.amount_cents) == ("pending_approval", 999)
+    assert (result.status, result.amount_cents) == ("pending_approval", amount)
 
 
 @pytest.mark.parametrize(

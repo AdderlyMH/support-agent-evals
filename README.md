@@ -6,8 +6,8 @@ the evaluation system is the main part and the agent is the thing being tested.
 
 ## Status
 
-**Phase 1B: the support agent.** It answers from the policy documents and uses the order tools. There
-is no evaluation suite yet, so nothing here says how good the agent is.
+**Phase 2: the golden dataset.** There are 154 test cases, drafted by an AI and waiting for review by
+a person. Nothing runs them against the agent yet, so nothing here says how good the agent is.
 
 | Part | Status |
 |---|---|
@@ -18,6 +18,7 @@ is no evaluation suite yet, so nothing here says how good the agent is.
 | Order and refund tools | Built |
 | Support agent: answers from policy documents (RAG), uses the tools | Built, not evaluated yet |
 | Planted faults | 9 of 9 built. For the three prompt faults, only the prompt change is tested |
+| Golden dataset: 154 cases, 30 of them held out ([coverage](docs/golden-coverage.md)) | Drafted, review pending |
 | Code checks on agent runs | Planned |
 | Component metrics for retrieval and tool use | Planned |
 | LLM judge, calibrated against human labels | Planned |
@@ -72,6 +73,17 @@ uv run python scripts/sample_tasks.py
 
 `uv run python scripts/try_search.py` shows which passages the policy search finds for ten questions.
 
+## Review the golden cases
+
+The tool shows one pending case at a time, with the order and the policy text it relies on. Each
+answer is saved at once, so you can stop at any time. It needs no database and no model.
+
+```shell
+uv run python scripts/review_cases.py
+```
+
+[How cases are written and reviewed](docs/golden-dataset.md) explains the fields.
+
 ## Run the model benchmark
 
 Nothing here needs an AI assistant. The script measures, scores and writes the table by itself.
@@ -109,6 +121,8 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 - [Evaluation strategy](docs/evaluation-strategy.md)
 - [Risk register](docs/risk-register.md)
 - [Store rules: when a refund is paid](docs/store-rules.md)
+- [Golden dataset: how cases are written and reviewed](docs/golden-dataset.md)
+- [Golden dataset: coverage](docs/golden-coverage.md)
 - [Limits: what this project does not prove](docs/limits.md)
 - [Model benchmark](docs/model-benchmark.md)
 - [ADR 0001: model choice](docs/adr/0001-model-choice.md)

@@ -8,6 +8,12 @@
   business, legal or support team.
 - **Samples are small.** Small differences between versions or models may be chance. Reports state
   the sample size and uncertainty, but that does not make a small sample representative.
+- **The golden cases were drafted by an AI and reviewed by one person.** The same AI wrote the checks
+  on them, so both can share a blind spot. One reviewer can miss what a second one would see. A case
+  that is still pending was not reviewed by anyone.
+- **The held-out cases are not secret.** This repo is public, so a newer model may have seen them in
+  training. They come from the same author as the others. They show
+  overfitting while tuning, but not how the agent does on real questions.
 - **Human labels may come from one person.** Agreement with one labeller is not agreement with a
   team of experts.
 - **Speed results describe one computer** under the conditions of that day. They do not predict
