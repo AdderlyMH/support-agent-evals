@@ -27,7 +27,8 @@ A judge is a model, so it makes mistakes. Before any gate uses it:
 2. The judge scores the same answers.
 3. We report how often they agree, corrected for chance (Cohen's kappa), and the two kinds of error
    separately: bad answers the judge passed, and good answers it failed.
-4. The required agreement is written down before the results are seen.
+4. The required agreement is written down before the results are seen. It is in
+   [ADR 0006](adr/0006-judge-calibration.md), and the questions are in the [rubric](judge-rubric.md).
 
 Until the judge meets that level, its scores are shown for information and cannot block or allow a
 release. Changing the judge model or its prompt means calibrating again. The judge comes from a
