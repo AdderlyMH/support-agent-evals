@@ -194,8 +194,14 @@ def save_models(folder: Path, live: OllamaGateway) -> None:
     (folder / "models.json").write_text(text, encoding="utf-8", newline="\n")
 
 
-def write_report(path: Path, title: str, results: Results, cases: Sequence[Case]) -> None:
-    text = render(title, results, cases, load_held_out(), load_world().risks)
+def write_report(
+    path: Path,
+    title: str,
+    results: Results,
+    cases: Sequence[Case],
+    before: Results | None = None,
+) -> None:
+    text = render(title, results, cases, load_held_out(), load_world().risks, before)
     path.write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {path}")
 
@@ -217,7 +223,7 @@ def record(cases: Sequence[Case], *, faults: bool, nightly: bool) -> int:
         return 1
     if nightly:
         summary = Results(date=dt.date.today(), models=recorded.models(), cases=results)
-        write_report(folder / "report.md", "Nightly live run", summary, cases)
+        write_report(folder / "report.md", "Nightly live run", summary, cases, load_baseline())
     if not_run:
         print(f"{len(not_run)} not run: {', '.join(not_run)}. The same command tries them again.")
     return int(bool(not_run))

@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  RAGAS_DO_NOT_TRACK: "true"
+
 concurrency:
   group: ${{ github.workflow }}
 

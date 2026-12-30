@@ -210,6 +210,15 @@ class Recordings:
             self._used[key] = found
         return found
 
+    def tool_calls(self, name: str) -> list[ToolCall]:
+        """The calls of one tool that the model asked for, in order."""
+        return [
+            ToolCall(name=name, arguments=call["function"].get("arguments") or {})
+            for recording in self._all.values()
+            for call in ((recording.reply or {}).get("message") or {}).get("tool_calls") or []
+            if call["function"]["name"] == name
+        ]
+
     def save(self, recording: Recording) -> None:
         self._all[recording.key] = self._used[recording.key] = recording
         self._write()

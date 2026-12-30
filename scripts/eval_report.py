@@ -95,6 +95,33 @@ def compare(
     return result
 
 
+def changed_verdicts(before: Results, now: Results) -> tuple[list[str], list[str]]:
+    """The checks whose verdict differs, and those that failed both times for another reason.
+
+    For a live run. It uses the cases of `now` and blocks nothing.
+    """
+    verdicts, reasons = [], []
+    for case_id, current in now.cases.items():
+        old_case = before.cases.get(case_id)
+        if old_case is None:
+            verdicts.append(f"`{case_id}`: is not in the baseline")
+            continue
+        for name in [*dict.fromkeys([*old_case.checks, *current.checks])]:
+            old, new = old_case.checks.get(name), current.checks.get(name)
+            was, is_now = (
+                "; ".join(result.problems.get(name, ())) for result in (old_case, current)
+            )
+            if old is not new:
+                why = current.not_run or is_now or was
+                verdicts.append(
+                    f"`{case_id}`: `{name}` was {old or 'missing'}, now {new or 'missing'}"
+                    + (f" ({why})" if why else "")
+                )
+            elif was != is_now:
+                reasons.append(f"`{case_id}`: `{name}` was: {was}. Now: {is_now}")
+    return verdicts, reasons
+
+
 # Report
 
 
@@ -127,8 +154,12 @@ def render(
     cases: Sequence[Case],
     held_out: Iterable[str],
     risks: Mapping[str, str],
+    before: Results | None = None,
 ) -> str:
-    """`cases` are all cases that were meant to run. One without a result is an error."""
+    """`cases` are all cases that were meant to run. One without a result is an error.
+
+    With `before`, the report also lists what differs from that run.
+    """
     held = set(held_out)
     done = {case.id: results.cases[case.id] for case in cases}
     splits = {
@@ -176,6 +207,7 @@ def render(
         "replies vary between runs, or how far these invented cases are from real questions. "
         "A case that was not run is in no rate.",
         "",
+        *(_differences(before, results) if before else []),
         "## Per check",
         "",
         "A check counts only the cases it applies to.",
@@ -245,6 +277,25 @@ def render(
         if hide:
             lines += ["</details>", ""]
     return "\n".join(lines).rstrip() + "\n"
+
+
+def _differences(before: Results, now: Results) -> list[str]:
+    verdicts, reasons = changed_verdicts(before, now)
+    same = "the same" if before.models == now.models else "NOT the same"
+    return [
+        "## Different from the baseline",
+        "",
+        f"Compared with the baseline of {before.date}. The model digests are {same}.",
+        "",
+        f"Checks with another verdict: {len(verdicts)}",
+        "",
+        *(f"- {line}" for line in verdicts),
+        *([""] if verdicts else []),
+        f"Checks that failed both times, for another reason: {len(reasons)}",
+        "",
+        *(f"- {line}" for line in reasons),
+        *([""] if reasons else []),
+    ]
 
 
 def _failure(case: Case, result: CaseResult) -> list[str]:
