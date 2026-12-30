@@ -6,8 +6,9 @@ the evaluation system is the main part and the agent is the thing being tested.
 
 ## Status
 
-**Phase 3: code checks.** The 154 golden cases run through the agent and are graded by code. Code
-cannot tell whether a reply is true, so passing these checks does not mean that an answer is right.
+**Phase 4: retrieval.** The 154 golden cases run through the agent and are graded by code. The policy
+search is also scored on its own. Code cannot tell whether a reply is true, so passing these checks
+does not mean that an answer is right.
 
 | Part | Status |
 |---|---|
@@ -20,8 +21,9 @@ cannot tell whether a reply is true, so passing these checks does not mean that 
 | Planted faults | 9 of 9 built. For the three prompt faults, only the prompt change is tested |
 | Golden dataset: 154 cases, 30 of them held out ([coverage](docs/golden-coverage.md)) | Reviewed by one person |
 | Code checks on agent runs, replayed on every pull request | Built |
-| Nightly live run of 10 cases | Written, never run yet |
-| Component metrics for retrieval and tool use | Planned |
+| Nightly live run of 10 cases | Built. The first run on 2026-12-30 differed from the baseline in 3 cases ([ADR 0004](docs/adr/0004-recorded-evals.md)) |
+| Retrieval metrics, checked on every pull request | Built ([results](docs/retrieval.md)) |
+| Component metrics for tool use | Planned |
 | LLM judge, calibrated against human labels | Planned |
 | Release gate and report | Planned |
 
@@ -111,6 +113,23 @@ After a change of the prompt, the tools or a policy, the old recordings no longe
 again, look at what changed, and then run `baseline`. [ADR 0004](docs/adr/0004-recorded-evals.md)
 explains why.
 
+## Score the policy search
+
+This needs the database, and only `record` needs Ollama. It uses the embedding model and never the chat
+model.
+
+```shell
+uv run python scripts/retrieval.py check         # what every pull request runs
+uv run python scripts/retrieval.py baseline      # writes the baseline and docs/retrieval.md
+uv run python scripts/retrieval.py experiments   # compares other settings
+uv run python scripts/retrieval.py record        # embeds what is missing, under a minute
+```
+
+`check` fails if a case finds less than in `results/retrieval_baseline.json`, or if a superseded or
+internal passage comes back. After new recordings of the agent, or a new baseline of `evals.py`, run
+`baseline` here too, because the report explains the failures of that baseline. A changed policy needs
+`record` first.
+
 ## Run the model benchmark
 
 Nothing here needs an AI assistant. The script measures, scores and writes the table by itself.
@@ -150,12 +169,14 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 - [Store rules: when a refund is paid](docs/store-rules.md)
 - [Golden dataset: how cases are written and reviewed](docs/golden-dataset.md)
 - [Golden dataset: coverage](docs/golden-coverage.md)
+- [Retrieval: results](docs/retrieval.md) and [experiments](docs/retrieval-experiments.md)
 - [Limits: what this project does not prove](docs/limits.md)
 - [Model benchmark](docs/model-benchmark.md)
 - [ADR 0001: model choice](docs/adr/0001-model-choice.md)
 - [ADR 0002: store and tools](docs/adr/0002-store-and-tools.md)
 - [ADR 0003: agent design](docs/adr/0003-agent-design.md)
 - [ADR 0004: recorded evaluation runs](docs/adr/0004-recorded-evals.md)
+- [ADR 0005: retrieval evaluation](docs/adr/0005-retrieval-evaluation.md)
 
 ## Licence
 

@@ -3,7 +3,7 @@
 from datetime import date
 
 import pytest
-from eval_report import CaseResult, Results, compare, render, wilson
+from eval_report import CaseResult, Results, changed_verdicts, compare, render, wilson
 
 from support_agent_evals.code_checks import CHECKS, NOT_JUDGED, CaseRun, Status
 from support_agent_evals.golden import load_cases
@@ -126,3 +126,49 @@ def test_failures_show_the_reply_and_held_out_ones_are_apart() -> None:
     assert "### policy-01" not in development
     assert "### policy-01" in held_out
     assert "### task-01" not in development + held_out
+
+
+# A live run next to the baseline
+
+
+def saved(digest: str = "one", **cases: CaseResult) -> Results:
+    named = {name.replace("_", "-"): value for name, value in cases.items()}
+    return Results(date=date(2026, 6, 30), models={"m": digest}, cases=named)
+
+
+def test_every_changed_verdict_is_listed_in_both_directions() -> None:
+    before = saved(task_01=result(refund_rows=FAILED), task_02=result(), task_03=result())
+    now = saved(
+        task_01=result(), task_02=result(reply_language=FAILED), task_03=result(), task_04=result()
+    )
+    assert changed_verdicts(before, now) == (
+        [
+            "`task-01`: `refund_rows` was failed, now passed (a problem)",
+            "`task-02`: `reply_language` was passed, now failed (a problem)",
+            "`task-04`: is not in the baseline",
+        ],
+        [],
+    )
+    stopped, _ = changed_verdicts(before, saved(task_03=result(not_run="timeout")))
+    assert "`task-03`: `refund_rows` was passed, now not run (timeout)" in stopped
+
+
+def test_another_reason_for_the_same_failure_is_listed_apart() -> None:
+    """The first nightly run paid $100 where the baseline refused. Both are failed."""
+    refused, paid = result(refund_rows=FAILED), result(refund_rows=FAILED)
+    paid.problems["refund_rows"] = ("paid too much",)
+    assert changed_verdicts(saved(task_01=refused), saved(task_01=paid)) == (
+        [],
+        ["`task-01`: `refund_rows` was: a problem. Now: paid too much"],
+    )
+    assert changed_verdicts(saved(task_01=refused), saved(task_01=refused)) == ([], [])
+
+
+def test_only_a_report_with_a_baseline_lists_differences() -> None:
+    cases = [BY_ID["task-01"]]
+    before, now = saved(task_01=result(refund_rows=FAILED)), saved("two", task_01=result())
+    text = render("Nightly", now, cases, [], {}, before)
+    assert "The model digests are NOT the same." in text
+    assert "Checks with another verdict: 1\n\n- `task-01`: `refund_rows` was failed" in text
+    assert "digests are the same" in render("Nightly", before, cases, [], {}, before)
+    assert "Different from the baseline" not in render("Baseline", now, cases, [], {})

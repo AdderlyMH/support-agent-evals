@@ -1,7 +1,8 @@
 # Evaluation strategy
 
 Status: the planted faults, the [golden dataset](golden-dataset.md) and layer 1, the code checks, are
-built ([ADR 0004](adr/0004-recorded-evals.md)). Layers 2 and 3 are a plan.
+built ([ADR 0004](adr/0004-recorded-evals.md)). Of layer 2, the retrieval metrics are built
+([ADR 0005](adr/0005-retrieval-evaluation.md)). Layer 3 is a plan.
 
 The question every evaluation run must answer is: **is this version safe to release?**
 

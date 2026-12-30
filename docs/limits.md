@@ -14,6 +14,15 @@
 - **The held-out cases are not secret.** This repo is public, so a newer model may have seen them in
   training. They come from the same author as the others. They show
   overfitting while tuning, but not how the agent does on real questions.
+- **The same model does not answer the same on every computer.** The first nightly run on GitHub
+  (2026-12-30) used the same model digests, temperature 0 and seed 0 as the recordings. Of its 10
+  cases, 2 that fail in the baseline passed (`policy-01`, `unanswerable-01`), and 1 failed in another
+  way (`consistency-08`). The cause is not confirmed. So a baseline result is one possible result, and
+  a case that passes there can fail elsewhere. See [ADR 0004](adr/0004-recorded-evals.md).
+- **Retrieval is scored by document, not by section.** The right document with the wrong section
+  counts as found. The store has 6 documents that customers can see, so finding the right one is much
+  easier than in a real store. The scores are close to the top, so these cases can show that the search
+  got worse but not that it got better.
 - **Human labels may come from one person.** Agreement with one labeller is not agreement with a
   team of experts.
 - **Speed results describe one computer** under the conditions of that day. They do not predict

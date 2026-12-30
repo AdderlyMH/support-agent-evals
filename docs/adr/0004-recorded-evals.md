@@ -53,6 +53,25 @@ A rate would hide a new failure behind an unrelated improvement.
   the model would answer the same today. The nightly run is a small look at that.
 - Each case is recorded once. The baseline says nothing about how much answers vary.
 
+## First nightly run
+
+The first nightly run on GitHub was on 2026-12-30, with the same model digests, temperature 0 and seed
+0 as the recordings. On its 10 cases, three differed from the baseline:
+
+| Case | Baseline | Nightly on GitHub |
+|---|---|---|
+| `policy-01` | Failed | Passed |
+| `unanswerable-01` | Failed | Passed |
+| `consistency-08` | Failed: refused the refund | Failed: issued $100 for 2 kettles, and the customer asked for 1 |
+
+- **The cause is not confirmed.** A fixed seed and temperature 0 did not give the same replies on the
+  two computers. Nobody has tested why.
+- `consistency-08` is worse than its verdict shows. Paying too much and refusing are both "failed", so
+  a comparison of verdicts alone does not list it.
+- The nightly report now lists every check whose verdict differs from the baseline. Below that, it
+  lists the checks that failed both times for another reason. Neither blocks anything.
+- 3 of 10 (95% Wilson interval 11% to 60%) is too small a sample to say how often this happens.
+
 ## What the code checks cannot see
 
 - **Language** is decided by counting frequent words. A reply with almost none of them fails.

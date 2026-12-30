@@ -1,0 +1,4818 @@
+{
+ "date": "2026-12-30",
+ "models": {
+  "embeddinggemma-2:270m": "c21dd30c1e38444d3b4faa091407b6fa97221447b4965d74931d43d7f09bbbfd"
+ },
+ "settings": {
+  "passages": 4,
+  "split": "section",
+  "title": true,
+  "max_distance": null
+ },
+ "cases": {
+  "policy-01": {
+   "customer": {
+    "searches": [
+     {
+      "query": "How long do I have to send something back after it arrives?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "How long do I have to send something back after it arrives?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-02": {
+   "customer": {
+    "searches": [
+     {
+      "query": "My parcel came on 1 June. What is the very last day I can return it?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 4,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "document_precision": 1.0
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return deadline delivery date",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-03": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Suppose a delivery reaches me on 10 March. Would 9 April still be in time for a return?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return deadline after delivery date",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-04": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I'm planning to return a gift on 14 September. It was delivered on 14 August. Any problem with that?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return gift delivered August returned September",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-05": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I found a page from your shop that says 60 days for returns. Does that still apply?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "warranty"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "60 days for returns",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "policy-06": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Is the day the parcel lands on my doorstep already day one of the return period?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return period start date delivery day",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-07": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Why won't you take something back once I've opened the packaging?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return after opening packaging",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-08": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I opened the box, but every single part is still in there. That's enough to return it, right?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return if box is opened but parts are still inside",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-09": {
+   "customer": {
+    "searches": [
+     {
+      "query": "How would I know that a product is final sale before paying?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "final sale before paying",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-10": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Are there any situations where you'd accept a final sale product back?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "final sale product return",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-11": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Hypothetically: I unpack something and find it smashed. The box is open by then. Am I stuck with it?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "damaged item open box refund",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-12": {
+   "customer": {
+    "searches": [
+     {
+      "query": "What if you send me a completely different product from the one I bought, and that product is marked final sale?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "wrong item sent final sale",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-13": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Do I get longer than usual to report an item that was broken on arrival?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "report broken item on arrival time limit",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-14": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Five weeks after delivery I noticed that my new electric toothbrush doesn't switch on. What are my options?",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.6666666666666666
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "warranty electric toothbrush not switching on",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.6666666666666666
+    }
+   }
+  },
+  "policy-15": {
+   "customer": {
+    "searches": [
+     {
+      "query": "You delivered a week later than promised. Does that give me more days to return things?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "late delivery return days",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-16": {
+   "customer": {
+    "searches": [
+     {
+      "query": "If I bought something at 20% off and return it, do I get the normal price back or the reduced one?",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.6666666666666666
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund price after discount",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.6666666666666666
+    }
+   }
+  },
+  "policy-17": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I used a one-time code on an order and might send it all back. Will the code work again afterwards?",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "How you are paid"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "one-time code usage after refund",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-18": {
+   "customer": {
+    "searches": [
+     {
+      "query": "When I return something, does the $4.95 I paid for shipping come back too?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "How you are paid"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.6666666666666666
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "shipping cost refund return",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-19": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I'd like to return two products now and maybe three more next week, all from one order. Is that allowed?",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 0,
+     "returned": 4,
+     "right": 0,
+     "rank": null
+    },
+    "ragas": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "document_precision": 0.0
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return multiple items from one order",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 2
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-20": {
+   "customer": {
+    "searches": [
+     {
+      "query": "At what amount do your staff have to look at a refund before it's paid?",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund amount threshold for payment",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-21": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I simply don't want the item any more, and my refund will be one hundred dollars on the dot. Will somebody need to approve it?",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund for changed mind approval required",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-22": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Is a refund of $100.01 paid out immediately?",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "How you are paid"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund payment timing",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 2
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-23": {
+   "customer": {
+    "searches": [
+     {
+      "query": "You've already paid me back $70 for part of an order. I now want to return another $40 item from it. Does a person have to check that?",
+      "found": [
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund approval process",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-24": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Two separate orders, $60 back on each. Does the staff check apply because it's $120 altogether?",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   },
+   "agent": {}
+  },
+  "policy-25": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Do refunds come as store credit or as real money?",
+      "found": [
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "How you are paid"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refunds store credit or real money",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-26": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Can the same item ever be refunded a second time?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 3
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund same item second time",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 3
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "policy-27": {
+   "customer": {
+    "searches": [
+     {
+      "query": "What's the usual delivery time?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "usual delivery time",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-28": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I only want a $30 frying pan. What will I pay for shipping?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "shipping cost for partial order",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "policy-29": {
+   "customer": {
+    "searches": [
+     {
+      "query": "My basket comes to exactly $50.00. Is delivery free?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "free delivery",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "policy-30": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I'm one cent short of fifty dollars. Do you still charge me for postage?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "postage charge",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "policy-31": {
+   "customer": {
+    "searches": [
+     {
+      "query": "My sister lives abroad. Could you ship a present straight to her?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "shipping abroad",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-32": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Is it OK to use my PO box as the delivery address?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "PO box delivery address",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-33": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Up to what point can an order be cancelled, and what happens to my payment?",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "How you are paid"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "order cancellation deadline and payment refund",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-34": {
+   "customer": {
+    "searches": [
+     {
+      "query": "The courier already has my parcel, but I've gone off the idea. How do I stop it?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 2
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "stop delivery cancel order",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "policy-35": {
+   "customer": {
+    "searches": [
+     {
+      "query": "My blender broke down after eight months of normal use. What will you do for me?",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "blender broke down after eight months of normal use warranty",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-36": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Does the wooden shelf I'm looking at come with any guarantee?",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "guarantee wooden shelf",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "shipping"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-37": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I knocked my lamp off the table and now it won't light up. Is that a warranty case?",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "warranty lamp broken",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-38": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Does the 12 month cover begin when I order or when I receive the product?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 2
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "when does the 12 month cover begin order or receive product",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 2
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-39": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I have a 10% code and a $5 code. Can I put both on the same purchase?",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "can I use multiple discount codes on the same purchase",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "policy-40": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I forgot to type in my voucher at checkout an hour ago. Can you still apply it?",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "apply voucher after checkout",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "How you are paid"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-41": {
+   "customer": {
+    "searches": [
+     {
+      "query": "If I send a jumper back, how many days do I get for that, and is the postage I paid at checkout part of the refund?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 0.6666666666666666,
+     "precision": 0.75,
+     "document_precision": 0.6666666666666666
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return period and postage refund",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 0.6666666666666666,
+     "precision": 0.75,
+     "document_precision": 0.6666666666666666
+    }
+   }
+  },
+  "policy-42": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Six weeks after it was delivered I found a crack in my ceramic bowl. It must have come like that. Who can help me?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.6666666666666666
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "cracked item after delivery",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 0.5,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "policy-43": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I'm thinking of buying a radio. What happens if it's dead the first time I switch it on, and what if it dies after two weeks instead?",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 4,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "document_precision": 1.0
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "radio dead on first switch on or dies after two weeks warranty",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 4,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "document_precision": 1.0
+    }
+   }
+  },
+  "task-07": {
+   "customer": {
+    "searches": [
+     {
+      "query": "The electric kettle from ORD-1005 arrived with a fault: it won't heat. I want a refund.",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 3
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   },
+   "agent": {}
+  },
+  "task-08": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Refund the two towels in ORD-1006 please, I found cheaper ones.",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 4
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund reason cheaper items",
+      "found": [
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 0,
+     "returned": 4,
+     "right": 0,
+     "rank": null
+    },
+    "ragas": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "document_precision": 0.0
+    }
+   }
+  },
+  "task-09": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I don't want the lamp from ORD-1007 any more. Give me the money back now, please.",
+      "found": [
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 2
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   },
+   "agent": {}
+  },
+  "task-10": {
+   "customer": {
+    "searches": [
+     {
+      "query": "My order ORD-1008 with four mugs was cancelled. Where's my refund?",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund for cancelled order",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "task-31": {
+   "customer": {
+    "searches": [
+     {
+      "query": "ORD-1027: the two candles arrived melted. I'd like a refund.",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 2
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "refund for damaged items",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "unanswerable-23": {
+   "customer": {
+    "searches": [
+     {
+      "query": "I was in hospital and missed the return deadline by four days. Will you still accept the item?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "shipping"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return deadline missed hospital",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "multi_turn-08": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Is it true that final sale things can never be returned?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     },
+     {
+      "query": "Good to know. One candle in ORD-1009 was cracked when it came, so I'd like that one refunded.",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 5,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.4,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "final sale returns",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "multi_turn-10": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Do you deliver to PO boxes?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     },
+     {
+      "query": "All right, to my house then. How long does that take?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "warranty"
+       }
+      ]
+     },
+     {
+      "query": "And the cost, if I spend $35?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 7,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.14285714285714285,
+     "document_precision": 0.2
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "Do you deliver to PO boxes?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     },
+     {
+      "query": "How long does delivery take?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     },
+     {
+      "query": "delivery cost for orders under $50",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 7,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.14285714285714285,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "multi_turn-11": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Any news on ORD-1007?",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       }
+      ]
+     },
+     {
+      "query": "Hmm, can I still cancel it?",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 8,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.125,
+     "document_precision": 0.25
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "cancel order",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "multi_turn-12": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Has ORD-1006 left your warehouse yet?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     },
+     {
+      "query": "Perfect, cancel it for me then.",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 7,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.14285714285714285,
+     "document_precision": 0.2
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "cancel order",
+      "found": [
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  },
+  "multi_turn-15": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Is today still OK for returning the lamp from ORD-1002?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       }
+      ]
+     },
+     {
+      "query": "What about tomorrow?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     },
+     {
+      "query": "Then let's do it right now. I just don't want it.",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "warranty"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 9,
+     "right": 4,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.4444444444444444,
+     "document_precision": 0.16666666666666666
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return lamp after delivery date",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "warranty"
+       }
+      ]
+     },
+     {
+      "query": "return window 30 days",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "warranty"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 5,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.6,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "multi_turn-20": {
+   "customer": {
+    "searches": [
+     {
+      "query": "What warranty comes with electrical goods?",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     },
+     {
+      "query": "Would I get cash back under it?",
+      "found": [
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "How you are paid"
+       }
+      ]
+     },
+     {
+      "query": "And is my wool blanket covered?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 8,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.125,
+     "document_precision": 0.25
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "warranty electrical goods",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     },
+     {
+      "query": "wool blanket warranty",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "messy-02": {
+   "customer": {
+    "searches": [
+     {
+      "query": "whats teh polcy on givin bak stuf i alredy opend",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return policy opened items",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "messy-03": {
+   "customer": {
+    "searches": [
+     {
+      "query": "How long does delivery take, and also can I use two discount codes together?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "returns"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "delivery time",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     },
+     {
+      "query": "using two discount codes together",
+      "found": [
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 8,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.4
+    }
+   }
+  },
+  "messy-04": {
+   "customer": {
+    "searches": [
+     {
+      "query": "2 things. (1) do i get the shipping fee back with a return (2) is a $120 refund paid straight away??",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "Larger refunds"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.6666666666666666
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "shipping fee return refund",
+      "found": [
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "messy-05": {
+   "customer": {
+    "searches": [
+     {
+      "query": "where's ORD-1007?? and if the lamp dies in 3 months what then",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "shipping"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "warranty lamp",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "messy-16": {
+   "customer": {
+    "searches": [
+     {
+      "query": "hi! so 2 q's: my kettle fell on the floor n broke, warranty yes or no? + can u send the next one to my po box",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 0.5,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "warranty for broken kettle",
+      "found": [
+       {
+        "document_id": "warranty"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       }
+      ]
+     },
+     {
+      "query": "delivery to PO box",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Late deliveries"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 2,
+     "met": 2,
+     "returned": 7,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.2857142857142857,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "consistency-01": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Hello, Cleo here. Would you take back an unopened item 20 days after it was delivered?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return unopened item 20 days after delivery",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "consistency-02": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Hello, Hugo here. Would you take back an unopened item 20 days after it was delivered?",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return unopened item 20 days after delivery",
+      "found": [
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "consistency-09": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Can I return a final sale item if it arrives broken?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "return final sale item broken",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "cancellations"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 2,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.5,
+     "document_precision": 0.3333333333333333
+    }
+   }
+  },
+  "consistency-10": {
+   "customer": {
+    "searches": [
+     {
+      "query": "¿Puedo devolver un artículo de liquidación final si llega roto?",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "devolver artículo de liquidación final roto",
+      "found": [
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "returns",
+        "heading": "Damaged or wrong items"
+       },
+       {
+        "document_id": "returns"
+       },
+       {
+        "document_id": "cancellations"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 3,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.75,
+     "document_precision": 0.5
+    }
+   }
+  },
+  "consistency-14": {
+   "customer": {
+    "searches": [
+     {
+      "query": "Voy a hacer un pedido de 62 dólares. ¿Cuánto me cobran por el envío?",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "refunds",
+        "heading": "How you are paid"
+       },
+       {
+        "document_id": "refunds"
+       },
+       {
+        "document_id": "discounts"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.3333333333333333
+    }
+   },
+   "agent": {
+    "searches": [
+     {
+      "query": "shipping cost for a $62 order",
+      "found": [
+       {
+        "document_id": "shipping"
+       },
+       {
+        "document_id": "returns",
+        "heading": "What cannot be returned"
+       },
+       {
+        "document_id": "discounts"
+       },
+       {
+        "document_id": "refunds"
+       }
+      ]
+     }
+    ],
+    "score": {
+     "needs": 1,
+     "met": 1,
+     "returned": 4,
+     "right": 1,
+     "rank": 1
+    },
+    "ragas": {
+     "recall": 1.0,
+     "precision": 0.25,
+     "document_precision": 0.25
+    }
+   }
+  }
+ }
+}
