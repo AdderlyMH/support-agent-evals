@@ -180,12 +180,16 @@ def choose(
     ]
 
 
-def save_models(folder: Path, live: OllamaGateway) -> None:
+def save_models(
+    folder: Path,
+    live: OllamaGateway,
+    names: tuple[str, ...] = (AGENT_MODEL, EMBEDDING_MODEL),
+) -> None:
     """Write down which build of each model is recorded, and refuse to mix two builds."""
     installed = live.installed_models()
-    if missing := {AGENT_MODEL, EMBEDDING_MODEL} - installed.keys():
+    if missing := set(names) - installed.keys():
         raise SetupError(f"download these models first: {', '.join(sorted(missing))}")
-    models = {name: installed[name] for name in sorted((AGENT_MODEL, EMBEDDING_MODEL))}
+    models = {name: installed[name] for name in sorted(names)}
     before = Recorded(folder).models()
     if before and before != models:
         raise SetupError(f"{folder} was recorded with another build. Delete it to start again")

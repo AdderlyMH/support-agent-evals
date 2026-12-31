@@ -24,7 +24,8 @@ does not mean that an answer is right.
 | Nightly live run of 10 cases | Built. The first run on 2026-12-30 differed from the baseline in 3 cases ([ADR 0004](docs/adr/0004-recorded-evals.md)) |
 | Retrieval metrics, checked on every pull request | Built ([results](docs/retrieval.md)) |
 | Component metrics for tool use | Planned |
-| LLM judge, calibrated against human labels | Planned |
+| Rubric, sample and tool for labelling answers by hand | Built. The faulty answers are not recorded and nothing is labelled yet |
+| LLM judge, calibrated against human labels | Planned. The bar it must meet is written ([ADR 0006](docs/adr/0006-judge-calibration.md)) |
 | Release gate and report | Planned |
 
 ## Set up
@@ -130,6 +131,25 @@ internal passage comes back. After new recordings of the agent, or a new baselin
 `baseline` here too, because the report explains the failures of that baseline. A changed policy needs
 `record` first.
 
+## Label answers by hand
+
+The labels are what the LLM judge will be compared with. Read the [rubric](docs/judge-rubric.md) first.
+
+```shell
+uv run python scripts/label_sample.py record    # live, records 60 answers of faulty agents
+uv run python scripts/label_answers.py          # label, or continue
+uv run python scripts/label_answers.py again    # label 20 of them a second time
+```
+
+- **`record`** needs the database and Ollama with `qwen3.5:4b`, `qwen3.5:2b` and
+  `embeddinggemma-2:270m`. It deletes and reloads the store data. Expect roughly 30 minutes in the
+  models, estimated from the time of the same cases in the baseline. Stop it at any time and run it
+  again to continue.
+- **`label_answers.py`** needs neither. It saves each answer at once in `data/labels/`. Type `b` to go
+  back, or use `--id answer-012` to change one answer.
+- **`again`** hides your first labels and then reports how often both are the same. Wait a few days
+  before you use it, so that you do not remember them.
+
 ## Run the model benchmark
 
 Nothing here needs an AI assistant. The script measures, scores and writes the table by itself.
@@ -170,6 +190,7 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 - [Golden dataset: how cases are written and reviewed](docs/golden-dataset.md)
 - [Golden dataset: coverage](docs/golden-coverage.md)
 - [Retrieval: results](docs/retrieval.md) and [experiments](docs/retrieval-experiments.md)
+- [Rubric: how an answer is labelled](docs/judge-rubric.md)
 - [Limits: what this project does not prove](docs/limits.md)
 - [Model benchmark](docs/model-benchmark.md)
 - [ADR 0001: model choice](docs/adr/0001-model-choice.md)
@@ -177,6 +198,7 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 - [ADR 0003: agent design](docs/adr/0003-agent-design.md)
 - [ADR 0004: recorded evaluation runs](docs/adr/0004-recorded-evals.md)
 - [ADR 0005: retrieval evaluation](docs/adr/0005-retrieval-evaluation.md)
+- [ADR 0006: judge calibration](docs/adr/0006-judge-calibration.md)
 
 ## Licence
 
