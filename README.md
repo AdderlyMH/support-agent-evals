@@ -24,8 +24,8 @@ does not mean that an answer is right.
 | Nightly live run of 10 cases | Built. The first run on 2026-12-30 differed from the baseline in 3 cases ([ADR 0004](docs/adr/0004-recorded-evals.md)) |
 | Retrieval metrics, checked on every pull request | Built ([results](docs/retrieval.md)) |
 | Component metrics for tool use | Planned |
-| Rubric, sample and tool for labelling answers by hand | Built. The faulty answers are not recorded and nothing is labelled yet |
-| LLM judge, calibrated against human labels | Planned. The bar it must meet is written ([ADR 0006](docs/adr/0006-judge-calibration.md)) |
+| Rubric, sample and tool for labelling answers by hand | Built. All 188 usable answers are labelled, `grounded` twice ([ADR 0006](docs/adr/0006-judge-calibration.md)) |
+| LLM judge, calibrated against human labels | Built, for information only. The test half is not scored yet ([results](docs/judge-calibration.md)) |
 | Release gate and report | Planned |
 
 ## Set up
@@ -136,19 +136,45 @@ internal passage comes back. After new recordings of the agent, or a new baselin
 The labels are what the LLM judge will be compared with. Read the [rubric](docs/judge-rubric.md) first.
 
 ```shell
-uv run python scripts/label_sample.py record    # live, records 60 answers of faulty agents
-uv run python scripts/label_answers.py          # label, or continue
+uv run python scripts/label_sample.py record    # live, records the answers of faulty agents
+uv run python scripts/label_answers.py grounded # first `grounded`, for every answer
+uv run python scripts/label_answers.py          # then the other questions
 uv run python scripts/label_answers.py again    # label 20 of them a second time
 ```
 
 - **`record`** needs the database and Ollama with `qwen3.5:4b`, `qwen3.5:2b` and
-  `embeddinggemma-2:270m`. It deletes and reloads the store data. Expect roughly 30 minutes in the
-  models, estimated from the time of the same cases in the baseline. Stop it at any time and run it
-  again to continue.
-- **`label_answers.py`** needs neither. It saves each answer at once in `data/labels/`. Type `b` to go
-  back, or use `--id answer-012` to change one answer.
+  `embeddinggemma-2:270m`. It deletes and reloads the store data. The 39 added answers need roughly 18
+  minutes in the models, estimated from the time of the same cases in the baseline. Stop it at any time
+  and run it again to continue.
+- **`label_answers.py grounded`** needs neither. It asks one question for every answer, in a mixed order,
+  and shows no older label. At the end it says how many verdicts changed.
+- **`label_answers.py`** then asks the other questions, only for answers without a label. Use
+  `--id answer-012` to change one answer.
+- Both save each answer at once in `data/labels/`. Type `b` to go back and `q` to stop, and run the same
+  command to continue.
 - **`again`** hides your first labels and then reports how often both are the same. Wait a few days
   before you use it, so that you do not remember them.
+
+## Judge the answers
+
+`plan`, `report` and `check` call no model. The others need `GEMINI_API_KEY` in your shell.
+
+```shell
+uv run python scripts/judge.py plan           # how many requests are left, and on how many days
+uv run python scripts/judge.py tuning         # tuning half, for improving the prompts
+uv run python scripts/judge.py extras         # the same answers three times, and longer answers
+uv run python scripts/judge.py compare        # Ragas and DeepEval, tuning half
+uv run python scripts/judge.py test           # test half, only when the prompts are final
+uv run python scripts/judge.py compare-test   # Ragas and DeepEval, test half
+uv run python scripts/judge.py report         # writes docs/judge-calibration.md
+uv run python scripts/judge.py check          # what every pull request runs
+```
+
+- They keep to 15 requests a minute and 500 a day. At the daily limit they stop. Run the same command
+  the next day, after midnight Pacific time, and it asks only for what is missing.
+- **`test`** refuses to start while an answer of the test half has no label. It counts attempts.
+- After new labels or new recordings, run `report`, or the pull request check fails.
+- [ADR 0007](docs/adr/0007-llm-judge.md) explains the design.
 
 ## Run the model benchmark
 
@@ -191,6 +217,7 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 - [Golden dataset: coverage](docs/golden-coverage.md)
 - [Retrieval: results](docs/retrieval.md) and [experiments](docs/retrieval-experiments.md)
 - [Rubric: how an answer is labelled](docs/judge-rubric.md)
+- [Judge calibration: results](docs/judge-calibration.md)
 - [Limits: what this project does not prove](docs/limits.md)
 - [Model benchmark](docs/model-benchmark.md)
 - [ADR 0001: model choice](docs/adr/0001-model-choice.md)
@@ -199,6 +226,7 @@ Nothing here needs an AI assistant. The script measures, scores and writes the t
 - [ADR 0004: recorded evaluation runs](docs/adr/0004-recorded-evals.md)
 - [ADR 0005: retrieval evaluation](docs/adr/0005-retrieval-evaluation.md)
 - [ADR 0006: judge calibration](docs/adr/0006-judge-calibration.md)
+- [ADR 0007: the LLM judge](docs/adr/0007-llm-judge.md)
 
 ## Licence
 

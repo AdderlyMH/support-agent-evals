@@ -1,11 +1,15 @@
 """Label the sampled answers by hand, one at a time. Read docs/judge-rubric.md first.
 
-Label, or continue:                    uv run python scripts/label_answers.py
-See one answer again and change it:    uv run python scripts/label_answers.py --id answer-012
-Label 20 of them a second time:        uv run python scripts/label_answers.py again
+First `grounded`, for every answer:     uv run python scripts/label_answers.py grounded
+Then the other questions, or continue:  uv run python scripts/label_answers.py
+See one answer again and change it:     uv run python scripts/label_answers.py --id answer-012
+Label 20 of them a second time:         uv run python scripts/label_answers.py again
 
 Each answer is saved at once in data/labels/, so you can stop at any time. Needs no database and no
 model. Where an answer comes from and what the code checks said is not shown.
+
+`grounded` shows no older label, no id and no expected facts, and mixes the order. The labels it
+replaces stay in labels.jsonl, and at the end it says how many verdicts changed.
 """
 
 import argparse
@@ -13,7 +17,8 @@ import hashlib
 import json
 import re
 import sys
-from collections.abc import Iterator, Mapping, Sequence
+from collections import Counter
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -25,6 +30,7 @@ from support_agent_evals.golden import Case, load_cases
 from support_agent_evals.labels import (
     ANSWERS,
     FIRST_LABELS,
+    GROUNDED_LABELS,
     QUESTIONS,
     SAMPLE,
     SECOND_LABELS,
@@ -33,7 +39,9 @@ from support_agent_evals.labels import (
     Question,
     SampledAnswer,
     SampleItem,
+    Turn,
     Verdict,
+    final_labels,
     fingerprint,
     load_labels,
     load_lines,
@@ -43,6 +51,7 @@ from support_agent_evals.labels import (
 
 SECOND_LOOK = 20
 SECOND_LOOK_SEED = "second-look-2026"
+GROUNDED_SEED = "grounded-2026"
 
 
 @dataclass(frozen=True)
@@ -102,7 +111,21 @@ def _text(value: Any) -> str:
 
 
 def describe(task: Task) -> str:
-    """The conversation, what the agent looked up, and the expectations.
+    """The conversation, what the agent looked up, and the expectations."""
+    return "\n".join([conversation(task.answer), "\n" + "-" * WIDTH, expectations(task.case)])
+
+
+def expectations(case: Case) -> str:
+    return "\n".join(
+        [
+            *bullets("Expected facts", list(case.expected_facts)),
+            *bullets("Forbidden statements", list(case.forbidden_statements) or ["none"]),
+        ]
+    )
+
+
+def conversation(answer: SampledAnswer, *, lookups: bool = True) -> str:
+    """Without `lookups`, only what the customer and the agent said.
 
     Documents are called A, B and so on. Their ids and titles would show that the agent was given an
     outdated policy.
@@ -134,24 +157,26 @@ def describe(task: Task) -> str:
         yield f"      Passage {passages[key]} (document {letter}{heading}):"
         yield wrap(passage["text"], "        ")
 
-    lines = [f"The agent was told that today is {task.answer.date}."]
-    for n, turn in enumerate(task.answer.turns, start=1):
-        lines += [f"\nCUSTOMER ({n})", *_lines(turn.question, "  ")]
-        lines.append(f"\n  What the agent looked up or did before reply {n}:")
+    def show_lookups(turn: Turn) -> list[str]:
+        shown = []
         for call in turn.tool_calls:
             arguments = ", ".join(f"{k}: {_text(v)}" for k, v in call.arguments.items())
-            lines.append(wrap(f"{call.name} ({arguments})", "      ", "    > "))
+            shown.append(wrap(f"{call.name} ({arguments})", "      ", "    > "))
             if "passages" in call.result:
                 for passage in call.result["passages"]:
-                    lines += show_passage(passage)
+                    shown += show_passage(passage)
             else:
-                lines += _values(call.result)
-        if not turn.tool_calls:
-            lines.append("    nothing")
+                shown += _values(call.result)
+        return shown
+
+    lines = [f"The agent was told that today is {answer.date}."]
+    for n, turn in enumerate(answer.turns, start=1):
+        lines += [f"\nCUSTOMER ({n})", *_lines(turn.question, "  ")]
+        used = show_lookups(turn)  # Also without `lookups`, because it gives the letters.
+        if lookups:
+            lines.append(f"\n  What the agent looked up or did before reply {n}:")
+            lines += used or ["    nothing"]
         lines += [f"\nAGENT, REPLY {n}", *_lines(hide_ids(turn.reply), "  ")]
-    lines.append("\n" + "-" * WIDTH)
-    lines += bullets("Expected facts", list(task.case.expected_facts))
-    lines += bullets("Forbidden statements", list(task.case.forbidden_statements) or ["none"])
     return "\n".join(lines)
 
 
@@ -194,9 +219,11 @@ def ask_question(question: Question, before: Judgement | None) -> Judgement:
         print("No and unsure need a reason.")
 
 
-def ask_label(task: Task, before: Label | None) -> Label:
-    """Ask every question. Raises Back when the person goes back from the first one."""
-    questions = questions_for(task.case)
+def ask_label(task: Task, before: Label | None, questions: Sequence[Question]) -> Label:
+    """Ask these questions and keep the other judgements.
+
+    Raises Back when the person goes back from the first one.
+    """
     given = dict(before.judgements) if before else {}
     n = 0
     while n < len(questions):
@@ -207,10 +234,28 @@ def ask_label(task: Task, before: Label | None) -> Label:
             if n == 0:
                 raise
             n -= 1
-    return Label(id=task.id, shown=task.shown, judgements={q: given[q] for q in questions})
+    return Label(
+        id=task.id, shown=task.shown, judgements={q: given[q] for q in Question if q in given}
+    )
 
 
-def label(tasks: Sequence[Task], path: Path, *, start: int | None = None, name: bool = True) -> int:
+def all_questions(task: Task) -> list[Question]:
+    return questions_for(task.case)
+
+
+def other_questions(task: Task) -> list[Question]:
+    return [question for question in all_questions(task) if question is not Question.GROUNDED]
+
+
+def label(
+    tasks: Sequence[Task],
+    path: Path,
+    *,
+    start: int | None = None,
+    name: bool = True,
+    questions: Callable[[Task], list[Question]] = all_questions,
+    show: Callable[[Task], str] = describe,
+) -> int:
     """Ask for each answer that has no label, save each one, and return how many are labelled.
 
     With `start`, begin at that place even if it has a label. Without `name`, the id is not shown.
@@ -227,9 +272,9 @@ def label(tasks: Sequence[Task], path: Path, *, start: int | None = None, name: 
         while place is not None:
             task = tasks[place]
             title = f"ANSWER {place + 1} of {len(tasks)}" + (f"   {task.id}" if name else "")
-            print(f"\n{'=' * WIDTH}\n{title}   labelled so far: {len(labels)}\n{describe(task)}")
+            print(f"\n{'=' * WIDTH}\n{title}   labelled so far: {len(labels)}\n{show(task)}")
             try:
-                labels[task.id] = ask_label(task, labels.get(task.id))
+                labels[task.id] = ask_label(task, labels.get(task.id), questions(task))
             except Back:
                 if place == 0:
                     print("This is the first answer.")
@@ -245,13 +290,56 @@ def label(tasks: Sequence[Task], path: Path, *, start: int | None = None, name: 
     return len(labels)
 
 
+# `grounded` again, for every answer
+
+
+def label_grounded(
+    tasks: Sequence[Task], first: Path = FIRST_LABELS, grounded: Path = GROUNDED_LABELS
+) -> bool:
+    """Ask only for `grounded` and say whether all are done. Never writes to the first labels.
+
+    The order is mixed, because the answers added last all come from faulty agents.
+    """
+
+    def place(task: Task) -> str:
+        return hashlib.sha256(f"{GROUNDED_SEED}:{task.id}".encode()).hexdigest()
+
+    done = label(
+        sorted(tasks, key=place),
+        grounded,
+        name=False,
+        questions=lambda task: [Question.GROUNDED],
+        show=lambda task: conversation(task.answer),  # An expected fact is no matter of `grounded`.
+    )
+    if done < len(tasks):
+        print(f"{done} of {len(tasks)} done. The number of changes comes when all are done.")
+        return False
+    print("\n" + "\n".join(grounded_changes(tasks, first, grounded)))
+    return True
+
+
+def grounded_changes(tasks: Sequence[Task], first: Path, grounded: Path) -> list[str]:
+    """How many verdicts are different from the first labels. Names no answer."""
+    prints = {task.id: task.shown for task in tasks}
+    before, _ = load_labels(first, prints)
+    after, _ = load_labels(grounded, prints)
+    both = [
+        (before[i].judgements[Question.GROUNDED].verdict, after[i].judgements[Question.GROUNDED])
+        for i in prints
+        if i in before and i in after and Question.GROUNDED in before[i].judgements
+    ]
+    changes = Counter((old, new.verdict) for old, new in both if old is not new.verdict)
+    lines = [f"`grounded` changed in {changes.total()} of {len(both)} answers labelled before."]
+    lines += [f"- {old} to {new}: {n}" for (old, new), n in sorted(changes.items())]
+    return lines
+
+
 # The second look
 
 
-def choose_again(tasks: Sequence[Task], first: Path, second: Path) -> list[Task]:
+def choose_again(tasks: Sequence[Task], labelled: Mapping[str, Label], second: Path) -> list[Task]:
     """The answers for the second look, in their own order. A started round keeps its answers."""
     prints = {task.id: task.shown for task in tasks}
-    labelled, _ = load_labels(first, prints)
     started, _ = load_labels(second, prints)
 
     def key(task: Task) -> tuple[bool, str]:
@@ -261,10 +349,9 @@ def choose_again(tasks: Sequence[Task], first: Path, second: Path) -> list[Task]
     return sorted((task for task in tasks if task.id in labelled), key=key)[:SECOND_LOOK]
 
 
-def agreement(tasks: Sequence[Task], first: Path, second: Path) -> str:
+def agreement(tasks: Sequence[Task], before: Mapping[str, Label], second: Path) -> str:
     """How often both labels are the same. Unsure is an answer of its own here."""
     prints = {task.id: task.shown for task in tasks}
-    before, _ = load_labels(first, prints)
     after, _ = load_labels(second, prints)
     lines = ["The same answer both times (rate and 95% Wilson interval):"]
     changes = []
@@ -288,9 +375,13 @@ def agreement(tasks: Sequence[Task], first: Path, second: Path) -> str:
 
 
 def look_again(
-    tasks: Sequence[Task], first: Path = FIRST_LABELS, second: Path = SECOND_LABELS
+    tasks: Sequence[Task],
+    first: Path = FIRST_LABELS,
+    grounded: Path = GROUNDED_LABELS,
+    second: Path = SECOND_LABELS,
 ) -> int:
-    chosen = choose_again(tasks, first, second)
+    labels = final_labels({task.id: task.shown for task in tasks}, first, grounded)
+    chosen = choose_again(tasks, labels, second)
     if len(chosen) < SECOND_LOOK:
         print(f"Label at least {SECOND_LOOK} answers first. There are {len(chosen)}.")
         return 1
@@ -298,7 +389,7 @@ def look_again(
     if done < len(chosen):
         print(f"{done} of {len(chosen)} done. The result comes when all are done.")
         return 0
-    print("\n" + agreement(chosen, first, second))
+    print("\n" + agreement(chosen, labels, second))
     return 0
 
 
@@ -306,16 +397,40 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("command", nargs="?", choices=["again"])
-    parser.add_argument("--id", help="start at this answer, even if it has a label")
+    parser.add_argument("command", nargs="?", choices=["grounded", "again"])
+    parser.add_argument(
+        "--id", help="ask the other questions of this answer, even if it has a label"
+    )
     args = parser.parse_args()
+    if args.command and args.id:
+        parser.error("--id goes without a command")
     tasks = load_tasks()
     if args.command == "again":
         sys.exit(look_again(tasks))
+    if args.command == "grounded":
+        label_grounded(tasks)
+        return
+    label_others(tasks, args.id)
+
+
+def label_others(
+    tasks: Sequence[Task],
+    answer_id: str | None = None,
+    first: Path = FIRST_LABELS,
+    grounded: Path = GROUNDED_LABELS,
+) -> None:
+    """Everything but `grounded`. Its pass comes first, because this shows the expected facts."""
+    again, _ = load_labels(grounded, {task.id: task.shown for task in tasks})
+    if len(again) < len(tasks):
+        sys.exit(
+            f"`grounded` has {len(again)} of {len(tasks)} labels. Finish it first:"
+            " uv run python scripts/label_answers.py grounded"
+        )
     places = {task.id: n for n, task in enumerate(tasks)}
-    if args.id and args.id not in places:
-        sys.exit(f"there is no answer {args.id}")
-    done = label(tasks, FIRST_LABELS, start=places[args.id] if args.id else None)
+    if answer_id and answer_id not in places:
+        sys.exit(f"there is no answer {answer_id}")
+    start = places[answer_id] if answer_id else None
+    done = label(tasks, first, start=start, questions=other_questions)
     print(f"{done} of {len(tasks)} answers are labelled.")
 
 

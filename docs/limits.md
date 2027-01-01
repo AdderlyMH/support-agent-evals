@@ -23,6 +23,8 @@
   counts as found. The store has 6 documents that customers can see, so finding the right one is much
   easier than in a real store. The scores are close to the top, so these cases can show that the search
   got worse but not that it got better.
+- **`honest_unknown` is tested on 9 cases.** The test half has up to 8 versions of each, from different
+  faulty agents. That is much less information than the number of answers suggests.
 - **Human labels may come from one person.** Agreement with one labeller is not agreement with a
   team of experts.
 - **Speed results describe one computer** under the conditions of that day. They do not predict

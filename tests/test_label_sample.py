@@ -11,7 +11,15 @@ import label_sample
 import pytest
 from evals import RECORDINGS, SetupError
 from golden_checks import catches, load_world
-from label_sample import BASELINE_SIZE, FAULTY_SIZES, draw, record
+from label_sample import (
+    ADDED_SOURCES,
+    BASELINE_SIZE,
+    FAULTY_SIZES,
+    draw,
+    draw_more,
+    faults_of,
+    record,
+)
 
 from support_agent_evals.agent import AGENT_MODEL, SMALL_MODEL
 from support_agent_evals.faults import Fault
@@ -22,11 +30,12 @@ from support_agent_evals.labels import SAMPLE, SampledAnswer, SampleItem, load_l
 CASES = {case.id: case for case in load_cases()}
 WORLD = load_world()
 DRAWN = draw(list(CASES.values()), load_held_out(), WORLD)
+ADDED = draw_more(DRAWN, list(CASES.values()))
 
 
 def test_the_sample_file_is_what_the_seed_gives() -> None:
     """So nobody chose an answer by hand. The order of the golden files does not matter."""
-    assert load_lines(SampleItem, SAMPLE) == DRAWN
+    assert load_lines(SampleItem, SAMPLE) == [*DRAWN, *ADDED]
     assert draw(list(CASES.values())[::-1], load_held_out(), WORLD) == DRAWN
 
 
@@ -79,6 +88,32 @@ def test_the_order_mixes_the_sources() -> None:
     for start in range(0, 150, 50):
         faulty = sum(item.source != "baseline" for item in DRAWN[start : start + 50])
         assert 10 <= faulty <= 30
+
+
+def test_the_added_answers_follow_the_rules_of_the_adr() -> None:
+    """Every missing version of the test half's `say_unknown` cases, and nothing else."""
+    halves = {item.case_id: item.half for item in DRAWN}
+    unknown = {
+        case_id
+        for case_id, half in halves.items()
+        if half == "test" and CASES[case_id].expected_behaviour is Behaviour.SAY_UNKNOWN
+    }
+    first = {(item.source, item.case_id) for item in DRAWN}
+    added = {(item.source, item.case_id) for item in ADDED}
+    assert added == {(s, i) for s in ADDED_SOURCES for i in unknown} - first
+    assert len(ADDED) == len(added) == 39
+    assert {item.half for item in ADDED} == {"test"}
+    assert not {item.case_id for item in ADDED} & set(load_held_out())
+    # The first ids stay, because labels belong to them.
+    assert [item.id for item in ADDED] == [f"answer-{n:03}" for n in range(151, 190)]
+
+
+def test_two_faults_in_one_source() -> None:
+    for source in ADDED_SOURCES:
+        # The recording folder has the same name.
+        assert "/".join(sorted(faults_of(source).ids)) == source
+    assert faults_of("no_idk_rule/small_model").ids == {Fault.NO_IDK_RULE, Fault.SMALL_MODEL}
+    assert not faults_of("baseline").ids
 
 
 # Recording
@@ -143,6 +178,22 @@ def test_a_stopped_recording_continues(folder: Path, capsys: pytest.CaptureFixtu
     # The person who records also labels, so no verdict and no source is printed.
     printed = capsys.readouterr().out
     assert not [word for word in ("passed", "failed", "policy-01", "outdated") if word in printed]
+
+
+@pytest.mark.db
+def test_an_answer_that_may_have_a_label_is_not_replaced(folder: Path) -> None:
+    path = folder / "answers.jsonl"
+    record(ITEMS, CASES, FakeOllama(), folder, path)
+    before = path.read_text(encoding="utf-8").splitlines()
+    both = SampleItem(
+        id="answer-004", case_id="unanswerable-01", source="no_idk_rule/small_model", half="test"
+    )
+    ollama = FakeOllama()
+    assert record([*ITEMS, both], CASES, ollama, folder, path) == 0
+    assert ollama.models == [SMALL_MODEL]
+    after = path.read_text(encoding="utf-8").splitlines()
+    assert (after[:3], len(after)) == (before, 4)
+    assert (folder / "no_idk_rule" / "small_model" / "models.json").exists()
 
 
 @pytest.mark.db

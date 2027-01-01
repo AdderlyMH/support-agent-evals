@@ -2,7 +2,8 @@
 
 Status: the planted faults, the [golden dataset](golden-dataset.md) and layer 1, the code checks, are
 built ([ADR 0004](adr/0004-recorded-evals.md)). Of layer 2, the retrieval metrics are built
-([ADR 0005](adr/0005-retrieval-evaluation.md)). Layer 3 is a plan.
+([ADR 0005](adr/0005-retrieval-evaluation.md)). Layer 3, the
+judge, is built ([ADR 0007](adr/0007-llm-judge.md)) and is for information only until it is calibrated.
 
 The question every evaluation run must answer is: **is this version safe to release?**
 

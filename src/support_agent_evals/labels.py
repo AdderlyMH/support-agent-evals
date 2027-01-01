@@ -20,6 +20,8 @@ SAMPLE = LABELS / "sample.jsonl"
 ANSWERS = LABELS / "answers.jsonl"
 FIRST_LABELS = LABELS / "labels.jsonl"
 SECOND_LABELS = LABELS / "second_look.jsonl"
+# `grounded` was labelled again for every answer (ADR 0006). FIRST_LABELS keeps the older verdicts.
+GROUNDED_LABELS = LABELS / "grounded.jsonl"
 
 BASELINE_SOURCE = "baseline"
 
@@ -136,6 +138,22 @@ def load_labels(path: Path, prints: Mapping[str, str]) -> tuple[dict[str, Label]
     labels = load_lines(Label, path)
     current = {label.id: label for label in labels if prints.get(label.id) == label.shown}
     return current, [label.id for label in labels if label.id not in current]
+
+
+def final_labels(prints: Mapping[str, str], first: Path, grounded: Path) -> dict[str, Label]:
+    """The labels that count: `grounded` from its own pass and never from the first labels.
+
+    An answer that lacks one of the two has no label yet.
+    """
+    others, _ = load_labels(first, prints)
+    again, _ = load_labels(grounded, prints)
+    return {
+        item_id: label.model_copy(
+            update={"judgements": {**label.judgements, **again[item_id].judgements}}
+        )
+        for item_id, label in others.items()
+        if item_id in again
+    }
 
 
 def save_labels(labels: Mapping[str, Label], path: Path) -> None:

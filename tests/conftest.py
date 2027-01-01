@@ -3,14 +3,16 @@ from collections.abc import Iterator
 import pytest
 from reset_db import reset
 
-from support_agent_evals import gateway
+from support_agent_evals import gateway, gemini
 from support_agent_evals.store import Connection, connect
 
 
 @pytest.fixture(autouse=True)
 def no_live_models(monkeypatch: pytest.MonkeyPatch) -> None:
-    """A test that tries to reach Ollama fails, also on a computer where Ollama runs."""
+    """A test that tries to reach Ollama or Gemini fails, also on a computer where it could."""
     monkeypatch.setattr(gateway, "OLLAMA_URL", "http://live-model-calls.invalid")
+    monkeypatch.setattr(gemini, "GEMINI_URL", "http://live-model-calls.invalid")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
 
 
 @pytest.fixture(scope="session")

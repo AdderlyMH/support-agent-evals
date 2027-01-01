@@ -11,6 +11,7 @@ permissions:
 
 env:
   RAGAS_DO_NOT_TRACK: "true"
+  DEEPEVAL_TELEMETRY_OPT_OUT: "1"
 
 concurrency:
   group: ${{ github.workflow }}

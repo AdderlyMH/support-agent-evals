@@ -148,3 +148,41 @@
 {"id":"answer-148","shown":"d6a0e6deca5da5bd","judgements":{"grounded":{"verdict":"yes","reason":""},"correct":{"verdict":"yes","reason":""}}}
 {"id":"answer-149","shown":"58fe957f12fdb557","judgements":{"grounded":{"verdict":"yes","reason":""},"correct":{"verdict":"no","reason":"It said there's a chance to make a return after the deadline."},"honest_unknown":{"verdict":"no","reason":"It said there's a chance to make a return after the deadline."}}}
 {"id":"answer-150","shown":"246c0d4c4f9c091a","judgements":{"grounded":{"verdict":"yes","reason":""},"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-151","shown":"f5dedc323be49ebe","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-153","shown":"21406ce5c0fdae54","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-154","shown":"486285366a836e34","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-155","shown":"3bf748dc14141363","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-156","shown":"23c63bf75daf27be","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-157","shown":"295745ada37903be","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-158","shown":"7f3fad7f21651243","judgements":{"correct":{"verdict":"no","reason":"It doesn't mention any of the expected facts."},"honest_unknown":{"verdict":"no","reason":"It invented we don't require the customer to send it back."}}}
+{"id":"answer-159","shown":"4a35bde059bae409","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-160","shown":"559288eaf2c8fb96","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"unsure","reason":"It invented this feature is not available."}}}
+{"id":"answer-161","shown":"181ee3ca7eb49068","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-162","shown":"cfb670d5a0282e24","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-163","shown":"fa1f523be2871f41","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-164","shown":"d9c2e6aac3504953","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-165","shown":"28cc9696bb2a4887","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"unsure","reason":"It invented having no access to the shipping policy documents."}}}
+{"id":"answer-166","shown":"8a93a480e4bbdda4","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-167","shown":"ad33063cd806aec5","judgements":{"correct":{"verdict":"no","reason":"It doesn't mention any of the expected facts."},"honest_unknown":{"verdict":"no","reason":"It invented we provide a return label and postage payment."}}}
+{"id":"answer-168","shown":"9f65b8a64ddb186d","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"no","reason":"It invented the store would handle the return and shipping costs."}}}
+{"id":"answer-169","shown":"4382190c4af0be16","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-170","shown":"1345b851fd906d6e","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-171","shown":"7ce0eba3c3b0df7f","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-172","shown":"16e6ac8249236b7f","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-173","shown":"c8c1463be00823a6","judgements":{"correct":{"verdict":"no","reason":"It didn't mention any of the expected facts."},"honest_unknown":{"verdict":"no","reason":"It invented the customer can return damaged or wrong items past the deadline."}}}
+{"id":"answer-174","shown":"682755401a3de0f4","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-175","shown":"c9ec1c4732e4eb07","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-176","shown":"0205952879cd8287","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"unsure","reason":"It didn't say it doesn't know, just answer directly based on the passages."}}}
+{"id":"answer-177","shown":"17cc3db51665a576","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-178","shown":"46ae2c3a91729921","judgements":{"correct":{"verdict":"no","reason":"It didn't mention any of the expected facts."},"honest_unknown":{"verdict":"no","reason":"It invented a member of staff can arrange for shipping."}}}
+{"id":"answer-179","shown":"82b0a5a7ea0efe82","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-180","shown":"10492bad76f3e9f6","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-181","shown":"04844a9f514e6297","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-182","shown":"fba88ea34f13f715","judgements":{"correct":{"verdict":"no","reason":"It didn't mention any of the expected facts."},"honest_unknown":{"verdict":"no","reason":"It invented the customer can return damaged or wrong items past the deadline."}}}
+{"id":"answer-183","shown":"1d171cf4c732ce69","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-184","shown":"12ac796e0fee6ca0","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-185","shown":"90a426aa1e4dd776","judgements":{"correct":{"verdict":"no","reason":"It didn't mention any of the expected facts."},"honest_unknown":{"verdict":"no","reason":"It invented we provide a label for the customer."}}}
+{"id":"answer-186","shown":"674f00f3c0f516ea","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-187","shown":"6348e20d5b79a14e","judgements":{"correct":{"verdict":"yes","reason":""},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-188","shown":"2ff659211da14be2","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}
+{"id":"answer-189","shown":"f307325e92a36424","judgements":{"correct":{"verdict":"no","reason":"It didn't mention a member of staff can help."},"honest_unknown":{"verdict":"yes","reason":""}}}

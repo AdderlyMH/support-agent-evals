@@ -1,4 +1,4 @@
-"""Ragas as a second scorer for the policy search. The only module that imports Ragas.
+"""Ragas as a second scorer for the policy search. Only this and faithfulness.py import Ragas.
 
 It uses the two metrics that compare ids. They need no model. It is not a script.
 """

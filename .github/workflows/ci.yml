@@ -10,6 +10,7 @@ permissions:
 
 env:
   RAGAS_DO_NOT_TRACK: "true"
+  DEEPEVAL_TELEMETRY_OPT_OUT: "1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -55,3 +56,6 @@ jobs:
       # The policy search on its own, from recorded embeddings, against results/retrieval_baseline.json.
       - if: ${{ !cancelled() }}
         run: uv run --no-sync python scripts/retrieval.py check
+      # The judge from recordings, against docs/judge-calibration.md. It has no key and no model.
+      - if: ${{ !cancelled() }}
+        run: uv run --no-sync python scripts/judge.py check

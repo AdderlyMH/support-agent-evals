@@ -22,7 +22,7 @@ from golden_checks import World, catches, load_world
 
 from support_agent_evals.agent import SMALL_MODEL
 from support_agent_evals.code_checks import CaseRun
-from support_agent_evals.faults import NO_FAULTS, Fault, switch_on
+from support_agent_evals.faults import NO_FAULTS, ActiveFaults, Fault, switch_on
 from support_agent_evals.gateway import (
     EMBEDDING_MODEL,
     ModelUnreachable,
@@ -53,7 +53,22 @@ FAULTY_SIZES = {
     Fault.SMALL_MODEL: 15,
 }
 
+# Added on 2026-12-31, because the test half had too few bad answers (ADR 0006). A source with two
+# faults joins them with "/", in the order of the alphabet, as the recording folders do.
+ADDED_SOURCES = (
+    "no_idk_rule",
+    "no_source_rule",
+    "no_idk_rule/no_source_rule",
+    "small_model",
+    "no_idk_rule/small_model",
+    "no_source_rule/small_model",
+)
+
 Half = Literal["tuning", "test"]
+
+
+def faults_of(source: str) -> ActiveFaults:
+    return NO_FAULTS if source == BASELINE_SOURCE else switch_on(*source.split("/"))
 
 
 def _hash(*parts: str) -> str:
@@ -91,6 +106,29 @@ def draw(cases: Sequence[Case], held_out: Sequence[str], world: World) -> list[S
     ]
 
 
+def draw_more(sample: Sequence[SampleItem], cases: Sequence[Case]) -> list[SampleItem]:
+    """Every version that is not in the sample yet of the `say_unknown` cases in the test half.
+
+    All of them are taken, so there is nothing to choose. The seed gives the order. They come after
+    the first answers, whose ids must not change.
+    """
+    halves = {item.case_id: item.half for item in sample}
+    taken = {(item.source, item.case_id) for item in sample}
+    new = [
+        (source, case.id)
+        for source in ADDED_SOURCES
+        for case in cases
+        if halves.get(case.id) == "test"
+        and case.expected_behaviour is Behaviour.SAY_UNKNOWN
+        and (source, case.id) not in taken
+    ]
+    new.sort(key=lambda item: _hash("order", *item))
+    return [
+        SampleItem(id=f"answer-{n:03}", case_id=case_id, source=source, half="test")
+        for n, (source, case_id) in enumerate(new, start=len(sample) + 1)
+    ]
+
+
 def split(chosen: Sequence[tuple[str, str]], cases: dict[str, Case]) -> dict[str, Half]:
     """Case id to half. All versions of a case, and both cases of a golden pair, stay together.
 
@@ -123,7 +161,7 @@ def composition(sample: Sequence[SampleItem], cases: dict[str, Case]) -> str:
     unknown = {i for i, case in cases.items() if case.expected_behaviour is Behaviour.SAY_UNKNOWN}
     rows = {
         source: [item for item in sample if item.source == source]
-        for source in (BASELINE_SOURCE, *FAULTY_SIZES)
+        for source in dict.fromkeys((BASELINE_SOURCE, *map(str, FAULTY_SIZES), *ADDED_SOURCES))
     }
     rows["**All**"] = list(sample)
     rows["Of these, `say_unknown` cases"] = [item for item in sample if item.case_id in unknown]
@@ -166,23 +204,31 @@ def record(
     folder: Path = RECORDINGS,
     path: Path = ANSWERS,
 ) -> int:
-    """Record what is missing, then write all answers. Baseline answers are only replayed."""
-    order = list(FAULTY_SIZES)
+    """Record what is missing, then write all answers. Baseline answers are only replayed.
+
+    An answer that is already in the file stays as it is, because it may have a label.
+    """
+    answers = {a.id: a for a in load_lines(SampledAnswer, path) if a.not_run is None}
+    missing = [item for item in sample if item.id not in answers]
     faulty = sorted(
-        (item for item in sample if item.source != BASELINE_SOURCE),
-        key=lambda item: order.index(Fault(item.source)),
+        (item for item in missing if item.source != BASELINE_SOURCE),
+        # The small model is last, so that Ollama changes the chat model only once.
+        key=lambda item: (Fault.SMALL_MODEL in faults_of(item.source), item.source),
     )
-    answers: dict[str, SampledAnswer] = {}
+    if not missing:
+        print("Every answer is recorded.")
+        return 0
     try:
         save_models(folder, live)
-        if any(item.source == Fault.SMALL_MODEL for item in faulty):
-            save_models(folder / Fault.SMALL_MODEL, live, (SMALL_MODEL, EMBEDDING_MODEL))
+        for source in sorted({item.source for item in faulty}):
+            if Fault.SMALL_MODEL in faults_of(source):
+                save_models(folder / source, live, (SMALL_MODEL, EMBEDDING_MODEL))
         minutes = estimate_minutes(faulty, folder)
         if minutes is not None:
             print(f"About {minutes:.0f} minutes in the models, if they are as fast as before.")
         for number, item in enumerate(faulty, start=1):
             run, live_calls = run_case(
-                cases[item.case_id], Recorded(folder, live), switch_on(item.source)
+                cases[item.case_id], Recorded(folder, live), faults_of(item.source)
             )
             answers[item.id] = to_answer(item, cases[item.case_id], run)
             outcome = "done" if run.not_run is None else f"NO ANSWER: {run.not_run}"
@@ -194,8 +240,7 @@ def record(
         print("\nStopped. Run the same command to continue.")
         return 1
 
-    print("Replaying the baseline answers, without a model.")
-    for item in sample:
+    for item in missing:
         if item.source == BASELINE_SOURCE:
             run, _ = run_case(cases[item.case_id], Recorded(folder), NO_FAULTS)
             if run.missing_recording:
@@ -221,6 +266,7 @@ def main() -> None:
     cases = {case.id: case for case in load_cases()}
     if args.command == "draw":
         sample = draw(list(cases.values()), load_held_out(), load_world())
+        sample += draw_more(sample, list(cases.values()))
         save_lines(sample, SAMPLE)
         print(f"wrote {SAMPLE}\n\n{composition(sample, cases)}")
         minutes = estimate_minutes([i for i in sample if i.source != BASELINE_SOURCE], RECORDINGS)

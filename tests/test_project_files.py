@@ -31,15 +31,19 @@ def test_only_the_nightly_workflow_calls_a_live_model() -> None:
     assert "evals.py check" in ci
     assert "retrieval.py check" in ci
     assert "retrieval.py record" not in ci
+    assert "judge.py check" in ci
+    assert ci.count("judge.py") == 1
+    assert "GEMINI" not in ci
     assert "ollama" not in ci.lower()
     assert "evals.py record --nightly" in nightly
     assert "pull_request" not in nightly
     assert AGENT_MODEL in nightly and EMBEDDING_MODEL in nightly
 
 
-def test_every_workflow_switches_the_ragas_telemetry_off() -> None:
+def test_every_workflow_switches_the_telemetry_off() -> None:
+    switches = '\nenv:\n  RAGAS_DO_NOT_TRACK: "true"\n  DEEPEVAL_TELEMETRY_OPT_OUT: "1"\n'
     for path in (ROOT / ".github/workflows").glob("*.yml"):
-        assert '\nenv:\n  RAGAS_DO_NOT_TRACK: "true"\n' in path.read_text(encoding="utf-8")
+        assert switches in path.read_text(encoding="utf-8")
 
 
 def test_the_database_is_open_to_this_computer_only() -> None:

@@ -48,8 +48,9 @@ agree with our numbers where the definitions match, and that they differ where t
 - Ragas has no metric here for rank or for hidden passages.
 
 The version is pinned to 0.4.4, because these imports are deprecated and will go away in 1.0. Ragas
-sends usage data unless `RAGAS_DO_NOT_TRACK` is `true` before it is first asked. Only
+sends usage data unless `RAGAS_DO_NOT_TRACK` is `true` before it is first asked. In this phase only
 `scripts/ragas_scores.py` imports Ragas, and it sets the variable first. The workflows set it too.
+Since phase 5B, `scripts/faithfulness.py` does the same ([ADR 0007](0007-llm-judge.md)).
 
 ### The pull request check
 

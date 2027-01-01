@@ -156,16 +156,27 @@ def test_the_telemetry_test_can_fail(tmp_path: Path) -> None:
     assert telemetry(tmp_path, then=on) == "sent True"
 
 
-def test_only_one_module_imports_ragas() -> None:
+RAGAS_IMPORT = re.compile(r"^\s*(from|import) ragas\b", re.MULTILINE)
+RAGAS_MODULES = ("ragas_scores.py", "faithfulness.py")
+
+
+def test_only_known_modules_import_ragas() -> None:
     """Any other import could come before the variable is set."""
     importing = {
         path.name
         for folder in ("src", "scripts", "tests")
         for path in (ROOT / folder).rglob("*.py")
-        if re.search(r"^\s*(from|import) ragas\b", path.read_text(encoding="utf-8"), re.MULTILINE)
+        if RAGAS_IMPORT.search(path.read_text(encoding="utf-8"))
     }
-    # This file imports it inside the text that runs in a new process.
-    assert importing == {"ragas_scores.py", Path(__file__).name}
+    # The two tests import it inside the text that runs in a new process.
+    assert importing == {*RAGAS_MODULES, Path(__file__).name, "test_faithfulness.py"}
+
+
+@pytest.mark.parametrize("name", RAGAS_MODULES)
+def test_the_variable_is_set_before_the_import(name: str) -> None:
+    before = RAGAS_IMPORT.split((ROOT / "scripts" / name).read_text(encoding="utf-8"))[0]
+    assert "RAGAS_DO_NOT_TRACK" in before
+    assert "os.environ[" in before or "os.environ.update(SWITCHES)" in before
 
 
 def test_the_ragas_version_is_exact() -> None:

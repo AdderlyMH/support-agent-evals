@@ -6,7 +6,16 @@ from pathlib import Path
 
 import label_answers
 import pytest
-from label_answers import Task, choose_again, describe, label, load_tasks, look_again
+from label_answers import (
+    Task,
+    choose_again,
+    describe,
+    label,
+    label_grounded,
+    label_others,
+    load_tasks,
+    look_again,
+)
 
 from support_agent_evals.golden import load_cases
 from support_agent_evals.labels import (
@@ -18,6 +27,7 @@ from support_agent_evals.labels import (
     ToolUse,
     Turn,
     Verdict,
+    final_labels,
     load_lines,
     questions_for,
     save_lines,
@@ -209,21 +219,92 @@ def test_an_answer_that_was_not_recorded_is_left_out(tmp_path: Path) -> None:
     assert [task.id for task in load_tasks(tmp_path / "sample", tmp_path / "a")] == ["answer-001"]
 
 
+# `grounded` again
+
+
+def test_grounded_is_asked_alone_and_blind(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Six answers, four with an older label. The two new ones are in the same pass."""
+    first, again = tmp_path / "labels.jsonl", tmp_path / "grounded.jsonl"
+    all_tasks = [Task(answer(n, f"Reply {n}."), CASES["unanswerable-01"]) for n in range(1, 7)]
+    type_in(monkeypatch, ["n", "OLD-REASON", *YES, *YES] * 4)
+    label(all_tasks[:4], first)
+    before = first.read_bytes()
+    capsys.readouterr()
+
+    prompts = type_in(monkeypatch, [*YES, "n", "invented"])
+    assert not label_grounded(all_tasks, first, again)
+    stopped = capsys.readouterr().out
+    assert "2 of 6 done" in stopped and "changed" not in stopped  # That would hint at old labels.
+    prompts += type_in(monkeypatch, YES * 4)
+    assert label_grounded(all_tasks, first, again)
+    screen, end = capsys.readouterr().out.split("\n`grounded` changed")
+    screen = " ".join((stopped + screen + "".join(prompts)).split())
+
+    assert screen.count(QUESTIONS[Question.GROUNDED]) == 7  # Once more for the interrupted one.
+    for question in (Question.CORRECT, Question.HONEST_UNKNOWN):
+        assert QUESTIONS[question] not in screen
+    fact = " ".join(all_tasks[0].case.expected_facts[0].split())
+    for hidden in ("OLD-REASON", "Your label", "answer-0", "Expected", fact, "judge", "yes to"):
+        assert hidden not in screen
+    order = [int(part[0]) for part in screen.split("Reply ")[1:]]
+    assert set(order) == set(range(1, 7)) and list(dict.fromkeys(order)) != sorted(set(order))
+    assert len(verdicts(again)) == 6 and {len(v) for v in verdicts(again).values()} == {1}
+    changed = sum(verdicts(again)[f"answer-{n:03}"] == ["yes"] for n in range(1, 5))
+    assert f" in {changed} of 4 answers labelled before." in end
+    assert f"- no to yes: {changed}" in end
+    assert first.read_bytes() == before
+
+
+def test_the_other_questions_come_after_grounded(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    first, again = tmp_path / "labels.jsonl", tmp_path / "grounded.jsonl"
+    type_in(monkeypatch, ["n", "old", *YES])
+    label(tasks(1), first)
+    type_in(monkeypatch, YES)
+    label_grounded(tasks(2), first, again)
+    with pytest.raises(SystemExit, match="has 1 of 2 labels"):
+        label_others(tasks(2), None, first, again)
+    type_in(monkeypatch, YES)
+    label_grounded(tasks(2), first, again)
+    capsys.readouterr()
+    # Only the new answer is asked, and only the question that is left.
+    type_in(monkeypatch, YES)
+    label_others(tasks(2), None, first, again)
+    assert QUESTIONS[Question.GROUNDED] not in capsys.readouterr().out
+    assert verdicts(first) == {"answer-001": ["no", "yes"], "answer-002": ["yes"]}
+    # Changing one answer keeps its older label for `grounded`.
+    type_in(monkeypatch, ["n", "a fact is missing"])
+    label_others(tasks(2), "answer-001", first, again)
+    assert verdicts(first)["answer-001"] == ["no", "no"]
+    final = final_labels({task.id: task.shown for task in tasks(2)}, first, again)
+    assert {i: [j.verdict.value for j in x.judgements.values()] for i, x in final.items()} == {
+        "answer-001": ["yes", "no"],
+        "answer-002": ["yes", "yes"],
+    }
+
+
 # The second look
 
 
 @pytest.fixture
-def labelled(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> tuple[list[Task], Path, Path]:
-    """25 answers with a first label, each with the reason "first time"."""
-    path = tmp_path / "labels.jsonl"
-    type_in(monkeypatch, ["y", "first time"] * 50)
+def labelled(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> tuple[list[Task], Path, Path, Path]:
+    """25 answers with a label. The older one for `grounded` is no, and must not be used."""
+    path, again = tmp_path / "labels.jsonl", tmp_path / "grounded.jsonl"
+    type_in(monkeypatch, ["n", "older", "y", "first time"] * 25)
     assert label(tasks(25), path) == 25
-    return tasks(25), path, tmp_path / "second.jsonl"
+    type_in(monkeypatch, ["y", "first time"] * 25)
+    assert label_grounded(tasks(25), path, again)
+    return tasks(25), path, again, tmp_path / "second.jsonl"
 
 
 def test_the_second_look_is_blind_and_reports_agreement(
     monkeypatch: pytest.MonkeyPatch,
-    labelled: tuple[list[Task], Path, Path],
+    labelled: tuple[list[Task], Path, Path, Path],
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     before = labelled[1].read_bytes()
@@ -246,18 +327,25 @@ def test_the_second_look_is_blind_and_reports_agreement(
 
 
 def test_the_second_look_keeps_its_answers(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, labelled: tuple[list[Task], Path, Path]
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, labelled: tuple[list[Task], Path, Path, Path]
 ) -> None:
     """Also when more answers get a first label in between."""
-    _, first, second = labelled
-    chosen = choose_again(*labelled)
+    _, first, again, second = labelled
+
+    def choose(among: list[Task]) -> list[Task]:
+        prints = {task.id: task.shown for task in among}
+        return choose_again(among, final_labels(prints, first, again), second)
+
+    chosen = choose(tasks(25))
     assert len({task.id for task in chosen}) == 20
     type_in(monkeypatch, [*YES, *YES] * 8)
     look_again(*labelled)
     more = tasks(60)
     type_in(monkeypatch, YES * 70)
     assert label(more, first) == 60
-    assert choose_again(more, first, second)[:8] == chosen[:8]
+    type_in(monkeypatch, YES * 35)
+    assert label_grounded(more, first, again)
+    assert choose(more)[:8] == chosen[:8]
 
 
 def test_the_second_look_needs_20_labels(
@@ -265,7 +353,10 @@ def test_the_second_look_needs_20_labels(
 ) -> None:
     type_in(monkeypatch, YES * 38)
     label(tasks(19), tmp_path / "first")
-    assert look_again(tasks(19), tmp_path / "first", tmp_path / "second") == 1
+    type_in(monkeypatch, YES * 19)
+    label_grounded(tasks(19), tmp_path / "first", tmp_path / "again")
+    paths = (tmp_path / "first", tmp_path / "again", tmp_path / "second")
+    assert look_again(tasks(19), *paths) == 1
     assert "Label at least 20" in capsys.readouterr().out
 
 
